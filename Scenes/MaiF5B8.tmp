@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpn6236kx077o"]
+
+[ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
+[ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
+[ext_resource type="Script" path="res://Scenes/Slime.gd" id="4_uxgfm"]
+[ext_resource type="Texture2D" uid="uid://dkcpl0dnaupcn" path="res://Assets/trollar.jpeg" id="5_dh814"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgyvw"]
+size = Vector2(100.909, 40.622)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_7120h")]
+script = ExtResource("2_qey5q")
+
+[node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
+position = Vector2(144, 109)
+scale = Vector2(1.00265, 1.10319)
+
+[node name="Slime" type="Area2D" parent="."]
+scale = Vector2(1.045, 1.045)
+script = ExtResource("4_uxgfm")
+
+[node name="Slime" type="Sprite2D" parent="Slime"]
+position = Vector2(356.556, -46.6495)
+scale = Vector2(0.300287, 0.306897)
+texture = ExtResource("5_dh814")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slime"]
+position = Vector2(354.572, -46.0036)
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_rgyvw")
