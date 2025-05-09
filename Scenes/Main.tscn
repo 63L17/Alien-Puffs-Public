@@ -3,21 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
-[ext_resource type="Texture2D" uid="uid://co30s53ievje1" path="res://Assets/maptiles/Sprite-0003.png" id="4_pjm74"]
+[ext_resource type="Script" path="res://Scenes/Slime.gd" id="4_uxgfm"]
+[ext_resource type="Texture2D" uid="uid://dkcpl0dnaupcn" path="res://Assets/trollar.jpeg" id="5_dh814"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jqoe2"]
-texture = ExtResource("4_pjm74")
-texture_region_size = Vector2i(4, 4)
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_5vv5k"]
-tile_size = Vector2i(4, 4)
-sources/1 = SubResource("TileSetAtlasSource_jqoe2")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgyvw"]
+size = Vector2(100.909, 40.622)
 
 [node name="Main" type="Node2D"]
+position = Vector2(450, 298)
 
 [node name="Player" parent="." instance=ExtResource("1_7120h")]
 script = ExtResource("2_qey5q")
@@ -26,5 +19,15 @@ script = ExtResource("2_qey5q")
 position = Vector2(144, 109)
 scale = Vector2(1.00265, 1.10319)
 
-[node name="Level" type="TileMapLayer" parent="."]
-tile_set = SubResource("TileSet_5vv5k")
+[node name="Slime" type="Area2D" parent="."]
+scale = Vector2(1.045, 1.045)
+script = ExtResource("4_uxgfm")
+
+[node name="Slime" type="Sprite2D" parent="Slime"]
+position = Vector2(356.556, -46.6495)
+scale = Vector2(0.300287, 0.306897)
+texture = ExtResource("5_dh814")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slime"]
+position = Vector2(354.572, -46.0036)
+shape = SubResource("RectangleShape2D_rgyvw")
