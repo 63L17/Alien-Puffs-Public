@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
-[ext_resource type="Script" path="res://Scenes/Slime.gd" id="4_uxgfm"]
+[ext_resource type="Script" path="res://Scripts/Slime.gd" id="4_uxgfm"]
 [ext_resource type="Texture2D" uid="uid://dkcpl0dnaupcn" path="res://Assets/trollar.jpeg" id="5_dh814"]
 [ext_resource type="Texture2D" uid="uid://cwvcfsbvou5io" path="res://Assets/maptiles/Sprite-0004.png" id="6_w8hdq"]
 
@@ -14,12 +14,15 @@ size = Vector2(100.909, 40.622)
 texture = ExtResource("6_w8hdq")
 texture_region_size = Vector2i(75, 75)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
 1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
 2:0/0 = 0
 3:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mo44l"]
 tile_size = Vector2i(75, 75)
+physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_rmhmo")
 
 [node name="Main" type="Node2D"]
