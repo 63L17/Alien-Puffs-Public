@@ -12,3 +12,5 @@ script = ExtResource("2_qey5q")
 [node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
 position = Vector2(144, 109)
 scale = Vector2(1.00265, 1.10319)
+
+[node name="PENIS" type="Generic6DOFJoint3D" parent="."]
