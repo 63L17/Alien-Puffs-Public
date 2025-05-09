@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmakwt37ljb3w"]
+
+[ext_resource type="Texture2D" uid="uid://0c6k05yk4hwu" path="res://Assets/Snipaste_2025-05-08_16-02-33.png" id="1_yt341"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hae75"]
+radius = 7.0
+
+[node name="Player" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(7.96, 6.12)
+shape = SubResource("CircleShape2D_hae75")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.57628e-07, 5.96046e-07)
+scale = Vector2(0.0954187, 0.0954188)
+texture = ExtResource("1_yt341")
