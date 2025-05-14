@@ -36,16 +36,16 @@ script = ExtResource("2_qey5q")
 position = Vector2(-200, -368)
 scale = Vector2(1.00265, 1.10319)
 
-[node name="Slime" type="Area2D" parent="."]
+[node name="CornPuff" type="Area2D" parent="."]
 scale = Vector2(1.045, 1.045)
 script = ExtResource("4_uxgfm")
 
-[node name="Slime" type="Sprite2D" parent="Slime"]
+[node name="PlaceholderTexture" type="Sprite2D" parent="CornPuff"]
 position = Vector2(356.556, -46.6495)
 scale = Vector2(0.300287, 0.306897)
 texture = ExtResource("5_dh814")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Slime"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CornPuff"]
 position = Vector2(354.572, -46.0036)
 shape = SubResource("RectangleShape2D_rgyvw")
 
