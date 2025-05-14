@@ -4,6 +4,11 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node) -> void:
+	
+	# does not run if the player is not a player
+	if not body.is_in_group("Player"):
+		return
+		
 	# debuh
 	print("coin = got")
 	
