@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh4xou0uonx5p"
-path="res://.godot/imported/puffs_slime.png-1e43ea7011875416574fe1b77a5390ff.ctex"
+uid="uid://dlm38lcm82kkh"
+path="res://.godot/imported/puffs_normal.png-89afe0fabc7e4b9fcc04a45ef9a486aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/puffs_slime.png"
-dest_files=["res://.godot/imported/puffs_slime.png-1e43ea7011875416574fe1b77a5390ff.ctex"]
+source_file="res://Assets/Sprites/puffs_normal.png"
+dest_files=["res://.godot/imported/puffs_normal.png-89afe0fabc7e4b9fcc04a45ef9a486aa.ctex"]
 
 [params]
 
