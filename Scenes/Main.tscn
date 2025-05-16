@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
 [ext_resource type="Script" path="res://Scripts/Slime.gd" id="4_uxgfm"]
-[ext_resource type="Texture2D" uid="uid://dkcpl0dnaupcn" path="res://Assets/trollar.jpeg" id="5_dh814"]
+[ext_resource type="Texture2D" uid="uid://dlm38lcm82kkh" path="res://Assets/puffs_normal.png" id="5_3rgov"]
 [ext_resource type="Texture2D" uid="uid://cwvcfsbvou5io" path="res://Assets/maptiles/Sprite-0004.png" id="6_w8hdq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgyvw"]
-size = Vector2(100.909, 40.622)
+[sub_resource type="CircleShape2D" id="CircleShape2D_wt0qx"]
+radius = 26.4843
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rmhmo"]
 texture = ExtResource("6_w8hdq")
@@ -40,14 +40,14 @@ scale = Vector2(1.00265, 1.10319)
 scale = Vector2(1.045, 1.045)
 script = ExtResource("4_uxgfm")
 
-[node name="PlaceholderTexture" type="Sprite2D" parent="CornPuff"]
+[node name="Texture" type="Sprite2D" parent="CornPuff"]
 position = Vector2(356.556, -46.6495)
-scale = Vector2(0.300287, 0.306897)
-texture = ExtResource("5_dh814")
+scale = Vector2(0.15, 0.153)
+texture = ExtResource("5_3rgov")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CornPuff"]
-position = Vector2(354.572, -46.0036)
-shape = SubResource("RectangleShape2D_rgyvw")
+position = Vector2(357.895, -46.89)
+shape = SubResource("CircleShape2D_wt0qx")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD6/wQAAQABAAAAAAD7/wQAAQABAAAAAAD8/wQAAQABAAAAAAD9/wQAAQABAAAAAAD+/wQAAQABAAAAAAD//wQAAQABAAAAAAAAAAQAAQABAAAAAAABAAQAAQABAAAAAAACAAQAAQABAAAAAAADAAQAAQABAAAAAAAEAAQAAQABAAAAAAAFAAQAAQABAAAAAAAGAAQAAQABAAAAAAAHAAQAAQABAAAAAAAIAAQAAQABAAAAAAAJAAQAAQABAAAAAAD6/wMAAQABAAAAAAD7/wMAAQABAAAAAAD8/wMAAQABAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQACAAAAAAD//wMAAQACAAAAAAAAAAMAAQACAAAAAAABAAMAAQACAAAAAAACAAMAAQABAAAAAAADAAMAAQABAAAAAAAEAAMAAQABAAAAAAAFAAMAAQACAAAAAAAGAAMAAQACAAAAAAAHAAMAAQACAAAAAAAIAAMAAQACAAAAAAAJAAMAAQABAAAAAAD6/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQACAAAAAAD+/wIAAQACAAAAAAD//wIAAQACAAAAAAAAAAIAAQACAAAAAAABAAIAAQACAAAAAAACAAIAAQACAAAAAAADAAIAAQACAAAAAAAEAAIAAQACAAAAAAAFAAIAAQACAAAAAAAGAAIAAQACAAAAAAAHAAIAAQACAAAAAAAIAAIAAQACAAAAAAAJAAIAAQACAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAIAP7/AQADAAAAAAADAP//AQADAAAAAAD9////AQADAAAAAAD+/wAAAQAAAAAAAAD//wAAAQABAAAAAAAAAAAAAQABAAAAAAABAAAAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAAAAPz/AQADAAAAAAA=")
