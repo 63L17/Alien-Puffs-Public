@@ -10,9 +10,9 @@ func _on_body_entered(body: Node) -> void:
 		return
 		
 	# debuh
-	print("coin = got")
+	print("Corn Puff = got <3")
 	
-	# this part makes the coin look collected :3
+	# this part makes the corn puff look collected :3
 	var tween = create_tween()
 	tween.tween_property(self, "scale", Vector2.ZERO, 0.1)
 	await tween.finished
