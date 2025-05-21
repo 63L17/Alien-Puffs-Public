@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	current_damp += ground_roughness
 	
 	if not is_on_floor():
-		if current_damp != null : velocity += (get_gravity() - Vector2(0, 3.0)) * delta
+		if current_damp != null : velocity += (get_gravity() - Vector2(0, 6.0)) * delta
 		else : velocity += get_gravity() * delta
 		
 
