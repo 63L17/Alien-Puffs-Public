@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=10 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
@@ -10,8 +10,6 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_wt0qx"]
 radius = 26.4843
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_alv1y"]
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("7_l8taq")
 texture_region_size = Vector2i(75, 75)
@@ -20,14 +18,14 @@ texture_region_size = Vector2i(75, 75)
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
 2:0/0 = 0
+2:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
 3:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mo44l"]
 tile_size = Vector2i(75, 75)
 physics_layer_0/collision_layer = 1
-physics_layer_1/collision_layer = 0
-physics_layer_1/collision_mask = 0
-physics_layer_1/physics_material = SubResource("PhysicsMaterial_alv1y")
+physics_layer_1/collision_layer = 8
+physics_layer_1/collision_mask = 2
 sources/2 = SubResource("TileSetAtlasSource_v4pwy")
 
 [node name="Main" type="Node2D"]
@@ -35,7 +33,7 @@ position = Vector2(450, 298)
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("1_7120h")]
 position = Vector2(-387, 95)
-collision_layer = 3
+collision_layer = 2
 script = ExtResource("2_qey5q")
 
 [node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
