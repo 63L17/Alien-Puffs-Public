@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
 [ext_resource type="Script" path="res://Scripts/CornPuff.gd" id="4_uxgfm"]
 [ext_resource type="Texture2D" uid="uid://dlm38lcm82kkh" path="res://Assets/Sprites/puffs_normal.png" id="5_3rgov"]
-[ext_resource type="PackedScene" uid="uid://b13ihywxvxm6h" path="res://Scenes/slime_test.tscn" id="6_lmr1q"]
+[ext_resource type="PackedScene" path="res://Scenes/slime_test.tscn" id="6_lmr1q"]
 [ext_resource type="Texture2D" uid="uid://cwvcfsbvou5io" path="res://Assets/maptiles/Sprite-0004.png" id="6_w8hdq"]
 [ext_resource type="Texture2D" uid="uid://d1fgn3ahmsoau" path="res://Assets/maptiles/Sprite-0004-1.png" id="7_l8taq"]
 
@@ -49,6 +49,10 @@ position = Vector2(450, 298)
 position = Vector2(-387, 95)
 script = ExtResource("2_qey5q")
 
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
+position = Vector2(387, -95)
+remote_path = NodePath("../../Camera2D")
+
 [node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
 position = Vector2(-200, -368)
 scale = Vector2(1.00265, 1.10319)
@@ -69,3 +73,5 @@ shape = SubResource("CircleShape2D_wt0qx")
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD6/wQAAQABAAAAAAD7/wQAAQABAAAAAAD8/wQAAQABAAAAAAD9/wQAAQABAAAAAAD+/wQAAQABAAAAAAD//wQAAQABAAAAAAAAAAQAAQABAAAAAAABAAQAAQABAAAAAAACAAQAAQABAAAAAAADAAQAAQABAAAAAAAEAAQAAQABAAAAAAAFAAQAAQABAAAAAAAGAAQAAQABAAAAAAAHAAQAAQABAAAAAAAIAAQAAQABAAAAAAAJAAQAAQABAAAAAAD6/wMAAQABAAAAAAD7/wMAAQABAAAAAAD8/wMAAQABAAAAAAD9/wMAAQAAAAAAAAD+/wMAAAAAAAAAAQD//wMAAAAAAAAAAQAAAAMAAAAAAAAAAQABAAMAAAAAAAAAAQACAAMAAQABAAAAAAADAAMAAQABAAAAAAAEAAMAAQABAAAAAAAFAAMAAAAAAAAAAQAGAAMAAAAAAAAAAQAHAAMAAAAAAAAAAQAIAAMAAAAAAAAAAQAJAAMAAQABAAAAAAD6/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAAAAAAAAAQD+/wIAAAAAAAAAAQD//wIAAAAAAAAAAQABAAIAAAAAAAAAAQACAAIAAAAAAAAAAQADAAIAAAAAAAAAAQAEAAIAAAAAAAAAAQAFAAIAAAAAAAAAAQAGAAIAAAAAAAAAAQAHAAIAAAAAAAAAAQAIAAIAAAAAAAAAAQAJAAIAAAAAAAAAAQADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAIAP7/AQADAAAAAAADAP//AQADAAAAAAD9////AQADAAAAAAAAAAAAAQABAAAAAAABAAAAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAAAAPz/AQADAAAAAAAAAAIAAAAAAAAAAQD//wAAAQABAAAAAAD+/wAAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_mo44l")
+
+[node name="Camera2D" type="Camera2D" parent="."]
