@@ -7,6 +7,7 @@ const JUMP_VELOCITY = -600.0
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
 
+#获取tile的阻尼值
 func get_damp(local_position: Vector2) -> float:
 	#啦啦啦123
 	var cell_coords := tilemap.local_to_map(local_position)
@@ -42,3 +43,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, current_damp * delta)
 
 	move_and_slide()
+	
+func _process(delta: float) -> void:
+	pass
+	
+#TO DO: 把get_damp改写成get_tile_custom_data, 放在tilemap函数里
+#添加史莱姆判定
