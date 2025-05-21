@@ -1,14 +1,15 @@
-[gd_scene load_steps=10 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=13 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
 [ext_resource type="Script" path="res://Scripts/CornPuff.gd" id="4_uxgfm"]
 [ext_resource type="Texture2D" uid="uid://dlm38lcm82kkh" path="res://Assets/Sprites/puffs_normal.png" id="5_3rgov"]
+[ext_resource type="PackedScene" uid="uid://b13ihywxvxm6h" path="res://Scenes/slime_test.tscn" id="6_o2s1f"]
 [ext_resource type="Texture2D" uid="uid://d1fgn3ahmsoau" path="res://Assets/maptiles/Sprite-0004-1.png" id="7_l8taq"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_wt0qx"]
-radius = 26.4843
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_7rh8w"]
+scenes/1/scene = ExtResource("6_o2s1f")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("7_l8taq")
@@ -19,6 +20,7 @@ texture_region_size = Vector2i(75, 75)
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
 2:0/0 = 0
 2:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
+2:0/0/custom_data_0 = 1000.0
 3:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mo44l"]
@@ -26,19 +28,48 @@ tile_size = Vector2i(75, 75)
 physics_layer_0/collision_layer = 1
 physics_layer_1/collision_layer = 8
 physics_layer_1/collision_mask = 2
+navigation_layer_0/layers = 1
+custom_data_layer_0/name = "damp"
+custom_data_layer_0/type = 3
 sources/2 = SubResource("TileSetAtlasSource_v4pwy")
+sources/0 = SubResource("TileSetScenesCollectionSource_7rh8w")
+
+[sub_resource type="GDScript" id="GDScript_xxgqe"]
+script/source = "extends TileMapLayer
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wt0qx"]
+radius = 26.4843
 
 [node name="Main" type="Node2D"]
 position = Vector2(450, 298)
 
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_7120h")]
+[node name="Player" parent="." node_paths=PackedStringArray("tilemap") groups=["Player"] instance=ExtResource("1_7120h")]
 position = Vector2(-387, 95)
-collision_layer = 2
+platform_floor_layers = 4294967289
 script = ExtResource("2_qey5q")
+tilemap = NodePath("../TileMapLayer")
 
 [node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
 position = Vector2(-200, -368)
 scale = Vector2(1.00265, 1.10319)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(1, 1)
+tile_map_data = PackedByteArray("AAD6/wQAAgABAAAAAAD7/wQAAgABAAAAAAD8/wQAAgABAAAAAAD9/wQAAgABAAAAAAD+/wQAAgAAAAAAAAD//wQAAgAAAAAAAAAAAAQAAgAAAAAAAAABAAQAAgAAAAAAAAACAAQAAgABAAAAAAADAAQAAgABAAAAAAAEAAQAAgABAAAAAAAFAAQAAgABAAAAAAAGAAQAAgABAAAAAAAHAAQAAgABAAAAAAAIAAQAAgABAAAAAAAJAAQAAgABAAAAAAD6/wMAAgABAAAAAAD7/wMAAgABAAAAAAD8/wMAAgABAAAAAAD9/wMAAgABAAAAAAD+/wMAAgACAAAAAAD//wMAAgACAAAAAAAAAAMAAgACAAAAAAABAAMAAgACAAAAAAACAAMAAgABAAAAAAADAAMAAgABAAAAAAAEAAMAAgABAAAAAAAFAAMAAgAAAAAAAAAGAAMAAgAAAAAAAAAHAAMAAgAAAAAAAAAIAAMAAgAAAAAAAAAJAAMAAgABAAAAAAD6/wIAAgAAAAAAAAD7/wIAAgAAAAAAAAD8/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD+/wIAAgACAAAAAAD//wIAAgACAAAAAAABAAIAAgACAAAAAAACAAIAAgAAAAAAAAADAAIAAgAAAAAAAAAEAAIAAgAAAAAAAAAFAAIAAAAAAAAAAQAGAAIAAAAAAAAAAQAHAAIAAAAAAAAAAQAIAAIAAAAAAAAAAQAJAAIAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAIAP//AgAAAAAAAAAJAP//AgAAAAAAAAAIAP7/AgADAAAAAAADAP//AgADAAAAAAD9////AgADAAAAAAAAAAAAAgABAAAAAAABAAAAAgAAAAAAAAD/////AgAAAAAAAAAAAP//AgAAAAAAAAAAAPz/AgADAAAAAAAAAAIAAgACAAAAAAD//wAAAgABAAAAAAD+/wAAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_mo44l")
+script = SubResource("GDScript_xxgqe")
 
 [node name="CornPuff" type="Area2D" parent="."]
 scale = Vector2(1.045, 1.045)
@@ -52,7 +83,3 @@ texture = ExtResource("5_3rgov")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CornPuff"]
 position = Vector2(357.895, -46.89)
 shape = SubResource("CircleShape2D_wt0qx")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAD6/wQAAgABAAAAAAD7/wQAAgABAAAAAAD8/wQAAgABAAAAAAD9/wQAAgABAAAAAAD+/wQAAgABAAAAAAD//wQAAgABAAAAAAAAAAQAAgABAAAAAAABAAQAAgABAAAAAAACAAQAAgABAAAAAAADAAQAAgABAAAAAAAEAAQAAgABAAAAAAAFAAQAAgABAAAAAAAGAAQAAgABAAAAAAAHAAQAAgABAAAAAAAIAAQAAgABAAAAAAAJAAQAAgABAAAAAAD6/wMAAgABAAAAAAD7/wMAAgABAAAAAAD8/wMAAgABAAAAAAD9/wMAAgABAAAAAAD+/wMAAgAAAAAAAAD//wMAAgAAAAAAAAAAAAMAAgAAAAAAAAABAAMAAgAAAAAAAAACAAMAAgABAAAAAAADAAMAAgABAAAAAAAEAAMAAgABAAAAAAAFAAMAAgAAAAAAAAAGAAMAAgAAAAAAAAAHAAMAAgAAAAAAAAAIAAMAAgAAAAAAAAAJAAMAAgABAAAAAAD6/wIAAgAAAAAAAAD7/wIAAgAAAAAAAAD8/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD+/wIAAgACAAAAAAD//wIAAgACAAAAAAABAAIAAgACAAAAAAACAAIAAgAAAAAAAAADAAIAAgAAAAAAAAAEAAIAAgAAAAAAAAAFAAIAAgACAAAAAAAGAAIAAgACAAAAAAAHAAIAAgACAAAAAAAIAAIAAgACAAAAAAAJAAIAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAIAP//AgAAAAAAAAAJAP//AgAAAAAAAAAIAP7/AgADAAAAAAADAP//AgADAAAAAAD9////AgADAAAAAAAAAAAAAgABAAAAAAABAAAAAgAAAAAAAAD/////AgAAAAAAAAAAAP//AgAAAAAAAAAAAPz/AgADAAAAAAAAAAIAAgACAAAAAAD//wAAAgABAAAAAAD+/wAAAgAAAAAAAAA=")
-tile_set = SubResource("TileSet_mo44l")

@@ -12,6 +12,14 @@ size = Vector2(68, 68)
 texture = ExtResource("1_60se2")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+input_pickable = false
+gravity_point_center = Vector2(0, -1)
+gravity_direction = Vector2(0, -1)
+gravity = 20.0
+linear_damp = 99.48
+angular_damp = 100.0
 script = ExtResource("2_gaw6m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
