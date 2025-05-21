@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=12 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://Scripts/CornPuff.gd" id="4_uxgfm"]
 [ext_resource type="Texture2D" uid="uid://dlm38lcm82kkh" path="res://Assets/Sprites/puffs_normal.png" id="5_3rgov"]
 [ext_resource type="Texture2D" uid="uid://d1fgn3ahmsoau" path="res://Assets/maptiles/Sprite-0004-1.png" id="7_l8taq"]
+[ext_resource type="Script" path="res://Scenes/Camera2d.gd" id="7_skkwh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("7_l8taq")
@@ -78,3 +79,7 @@ texture = ExtResource("5_3rgov")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CornPuff"]
 position = Vector2(357.895, -46.89)
 shape = SubResource("CircleShape2D_wt0qx")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("7_skkwh")
+target = NodePath("../Player")

@@ -1,14 +1,15 @@
 extends Camera2D
 
+# use the right sidebar to set the node the camera follows
 @export var target: NodePath
-@export var follow_speed := 5.0 # higher speed makes the camera follow they player faster <3
-#5.0 is like the default if not changed in editor
+@export var follow_speed := 5.0
 
-var target_node # target node is defined in inspector
+var target_node
 
 func _ready():
 	target_node = get_node(target)
 
 func _process(delta):
-	# idk how this works, I took it off web
-	global_position = global_position.lerp(target_node.global_position, follow_speed * delta)
+	if target_node:
+		# took this code from online, idk how it works
+		global_position = global_position.lerp(target_node.global_position, follow_speed * delta)
