@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=15 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/slime_test.tscn" id="6_lmr1q"]
 [ext_resource type="Texture2D" uid="uid://cwvcfsbvou5io" path="res://Assets/maptiles/Sprite-0004.png" id="6_w8hdq"]
 [ext_resource type="Texture2D" uid="uid://d1fgn3ahmsoau" path="res://Assets/maptiles/Sprite-0004-1.png" id="7_l8taq"]
+[ext_resource type="Script" path="res://Scenes/Camera2d.gd" id="9_aediq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wt0qx"]
 radius = 26.4843
@@ -49,10 +50,6 @@ position = Vector2(450, 298)
 position = Vector2(-387, 95)
 script = ExtResource("2_qey5q")
 
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
-position = Vector2(387, -95)
-remote_path = NodePath("../../Camera2D")
-
 [node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
 position = Vector2(-200, -368)
 scale = Vector2(1.00265, 1.10319)
@@ -75,3 +72,6 @@ tile_map_data = PackedByteArray("AAD6/wQAAQABAAAAAAD7/wQAAQABAAAAAAD8/wQAAQABAAA
 tile_set = SubResource("TileSet_mo44l")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-799, -222)
+script = ExtResource("9_aediq")
+target = NodePath("../Player")
