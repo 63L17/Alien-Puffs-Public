@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -420.0
 
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
@@ -15,7 +15,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var current_damp = tilemap.get_tile_custom_float_value(position, "damp")
 	#kinda placeholder ground roughness can be implemented in the future
-	var ground_roughness = 800
+	var ground_roughness = 1000
 	current_damp += ground_roughness
 	
 	if not is_on_floor():
