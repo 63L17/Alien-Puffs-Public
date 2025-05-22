@@ -52,8 +52,8 @@ func _process(delta: float) -> void:
 	match ground_type:
 		"slime":
 			if(!ability_slime): #(health -1 or something) send player back to start
-				position = Vector2(-411, 108)
+				position = Vector2(-358, 112)
 		"tar":
-			position = Vector2(-411, 108) #kills you immediately
+			position = Vector2(-358, 112) #kills you immediately
 		_:
 			pass
