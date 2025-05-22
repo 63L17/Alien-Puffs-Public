@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=19 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_qey5q"]
@@ -11,8 +11,10 @@
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="9_a5ww1"]
 [ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="9_g3njv"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="9_r5ljn"]
+[ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="11_dr7ga"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="11_ho16k"]
 [ext_resource type="Script" path="res://Scenes/coins_count.gd" id="11_r4axi"]
+[ext_resource type="Script" path="res://Scenes/debug_flyability.gd" id="14_hkr1o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("3_lqnqv")
@@ -88,17 +90,25 @@ target = NodePath("../Player")
 layout_mode = 3
 anchors_preset = 0
 
-[node name="debug_doublejumpability" type="CheckButton" parent="Camera2D/Debug" node_paths=PackedStringArray("player")]
+[node name="debug_toggle" type="CheckButton" parent="Camera2D/Debug"]
+visible = false
+offset_left = -1116.0
+offset_top = -464.0
+offset_right = -966.0
+offset_bottom = -433.0
+text = "debug"
+script = ExtResource("11_dr7ga")
+
+[node name="debug_doublejumpability" type="CheckButton" parent="Camera2D/Debug"]
 layout_mode = 0
-offset_left = -558.0
-offset_top = -232.0
-offset_right = -417.0
-offset_bottom = -201.0
+offset_left = -564.0
+offset_top = -279.0
+offset_right = -414.0
+offset_bottom = -248.0
 text = "djump ability"
 script = ExtResource("11_ho16k")
-player = NodePath("../../../Player")
 
-[node name="debug_slimeability" type="CheckButton" parent="Camera2D/Debug" node_paths=PackedStringArray("player")]
+[node name="debug_slimeability" type="CheckButton" parent="Camera2D/Debug"]
 layout_mode = 0
 offset_left = -559.0
 offset_top = -308.0
@@ -106,14 +116,21 @@ offset_right = -515.0
 offset_bottom = -284.0
 text = "slime ability"
 script = ExtResource("9_r5ljn")
-player = NodePath("../../../Player")
+
+[node name="debug_flyability" type="CheckButton" parent="Camera2D/Debug"]
+offset_left = -563.0
+offset_top = -250.0
+offset_right = -413.0
+offset_bottom = -219.0
+text = "fly ability"
+script = ExtResource("14_hkr1o")
 
 [node name="coins_count" type="TextEdit" parent="Camera2D/Debug"]
 layout_mode = 0
-offset_left = -555.0
-offset_top = -276.0
-offset_right = -434.0
-offset_bottom = -236.0
+offset_left = -402.0
+offset_top = -314.0
+offset_right = -281.0
+offset_bottom = -274.0
 text = "Coins:"
 script = ExtResource("11_r4axi")
 

@@ -7,8 +7,9 @@ const JUMP_VELOCITY = -420.0
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
 
-var ability_slime = false;
-var ability_doublejump:int = 0;
+var ability_slime = false
+var ability_doublejump:int = 0
+var ability_fly:int = 0
 
 var jump_counter:int = 0
 
@@ -28,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	# jumping
 	if is_on_floor(): jump_counter = 0
 	
-	if Input.is_action_just_pressed("ui_accept") and jump_counter < ability_doublejump + 1:
+	if Input.is_action_just_pressed("ui_accept") and jump_counter < ability_doublejump + ability_fly * 999 + 1:
 		velocity.y = JUMP_VELOCITY
 		jump_counter += 1
 
