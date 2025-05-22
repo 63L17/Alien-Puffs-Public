@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 200.0
-const JUMP_VELOCITY = -600.0
+const JUMP_VELOCITY = -400.0
 
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
@@ -10,7 +10,7 @@ const JUMP_VELOCITY = -600.0
 var ability_slime = false;
 
 func _ready() -> void:
-	ability_slime = false;
+	pass
 
 func _physics_process(delta: float) -> void:
 	var current_damp = tilemap.get_tile_custom_float_value(position, "damp")
@@ -36,8 +36,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func _process(delta: float) -> void:
-	# detect slime
+	# detect tiles
 	var ground_type = tilemap.get_tile_custom_string_value(position, "tile_type")
-	if(ground_type == "slime"): 
-		if(ability_slime != true): #(health -1 or something) send player back to start
-			position = Vector2(-411, 108)
+	match ground_type:
+		"slime":
+			if(!ability_slime): #(health -1 or something) send player back to start
+				position = Vector2(-411, 108)
+		"tar":
+			pass #kills you immediately
+		_:
+			pass
