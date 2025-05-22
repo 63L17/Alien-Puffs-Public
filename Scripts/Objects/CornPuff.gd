@@ -3,8 +3,7 @@ extends Area2D
 @onready var player = get_node("/root/Main/Player")
 
 func collect_effect() -> void:
-	# debuh
-	print("Corn Puff = got <3")
+	pass
 
 func _ready():
 	body_entered.connect(_on_body_entered)

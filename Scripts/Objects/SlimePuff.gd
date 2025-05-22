@@ -1,4 +1,4 @@
-extends "res://Scripts/CornPuff.gd"
+extends "res://Scripts/Objects/CornPuff.gd"
 
 @export var debug: CheckButton
 

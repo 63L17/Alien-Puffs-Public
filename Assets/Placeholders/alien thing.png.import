@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjjrwms2ujfd8"
-path="res://.godot/imported/alien thing.png-4c459205c31cdaf12cd0ccd52776722d.ctex"
+path="res://.godot/imported/alien thing.png-b69ba44e4ab6d3c021d0647345eee9fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/alien thing.png"
-dest_files=["res://.godot/imported/alien thing.png-4c459205c31cdaf12cd0ccd52776722d.ctex"]
+source_file="res://Assets/Placeholders/alien thing.png"
+dest_files=["res://.godot/imported/alien thing.png-b69ba44e4ab6d3c021d0647345eee9fb.ctex"]
 
 [params]
 

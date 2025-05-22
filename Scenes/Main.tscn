@@ -1,18 +1,17 @@
-[gd_scene load_steps=13 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=12 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
-[ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
-[ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_qey5q"]
+[ext_resource type="Texture2D" uid="uid://cwvcfsbvou5io" path="res://Assets/maptiles/Sprite-0004.png" id="3_lqnqv"]
 [ext_resource type="Script" path="res://Scripts/TileMap.gd" id="5_po7tk"]
-[ext_resource type="Script" path="res://Scripts/SlimePuff.gd" id="7_664my"]
-[ext_resource type="Texture2D" uid="uid://d1fgn3ahmsoau" path="res://Assets/maptiles/Sprite-0004-1.png" id="7_l8taq"]
+[ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
 [ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="9_g3njv"]
-[ext_resource type="Script" path="res://Scripts/debug_slimeability.gd" id="9_r5ljn"]
+[ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="9_r5ljn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
-texture = ExtResource("7_l8taq")
+texture = ExtResource("3_lqnqv")
 texture_region_size = Vector2i(75, 75)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
@@ -26,6 +25,10 @@ texture_region_size = Vector2i(75, 75)
 2:0/0/custom_data_1 = "slime"
 3:0/0 = 0
 3:0/0/custom_data_1 = "coin"
+4:0/0 = 0
+4:0/0/custom_data_0 = 10000.0
+4:0/0/custom_data_1 = "tar"
+5:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mo44l"]
 tile_size = Vector2i(75, 75)
@@ -47,12 +50,8 @@ platform_floor_layers = 4294967289
 script = ExtResource("2_qey5q")
 tilemap = NodePath("../TileMap")
 
-[node name="Platform" parent="." instance=ExtResource("2_pdf2x")]
-position = Vector2(-200, -368)
-scale = Vector2(1.00265, 1.10319)
-
 [node name="TileMap" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAD6/wQAAAABAAAAAAD7/wQAAAABAAAAAAD8/wQAAAABAAAAAAD9/wQAAAABAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAABAAAAAAADAAQAAAABAAAAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAABAAAAAAAHAAQAAAABAAAAAAAIAAQAAAABAAAAAAAJAAQAAAABAAAAAAD6/wMAAAABAAAAAAD7/wMAAAABAAAAAAD8/wMAAAABAAAAAAD9/wMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAABAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAIAP7/AAADAAAAAAADAP//AAADAAAAAAD9////AAADAAAAAAAAAAAAAAADAAAAAAAAAPz/AAADAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAABAAMAAAACAAAAAAAAAAMAAAACAAAAAAD//wMAAAACAAAAAAD+/wMAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAD9/wEAAAAAAAAAAAD//wAAAAAAAAAAAAABAP7/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD6/wQAAAABAAAAAAD7/wQAAAABAAAAAAD8/wQAAAABAAAAAAD9/wQAAAABAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAABAAAAAAADAAQAAAABAAAAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAABAAAAAAAHAAQAAAABAAAAAAAIAAQAAAABAAAAAAAJAAQAAAABAAAAAAD6/wMAAAABAAAAAAD7/wMAAAABAAAAAAD8/wMAAAABAAAAAAD9/wMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAABAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAACAAIAAAABAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAIAP7/AAADAAAAAAD9////AAADAAAAAAAAAAAAAAADAAAAAAAAAPz/AAADAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAABAAMAAAAAAAAAAAAAAAMAAAACAAAAAAD//wMAAAACAAAAAAD+/wMAAAACAAAAAAAFAAIAAAAEAAAAAAAGAAIAAAAEAAAAAAAHAAIAAAAEAAAAAAAIAAIAAAAEAAAAAAD9/wEAAAAAAAAAAAD//wAAAAAAAAAAAAABAP7/AAAAAAAAAAADAAEAAAAAAAAAAAADAP//AAADAAAAAAA=")
 tile_set = SubResource("TileSet_mo44l")
 script = ExtResource("5_po7tk")
 
@@ -60,7 +59,7 @@ script = ExtResource("5_po7tk")
 position = Vector2(-187, -77)
 
 [node name="SlimePuff" parent="Puffs" node_paths=PackedStringArray("debug") instance=ExtResource("9_g3njv")]
-position = Vector2(151, 29)
+position = Vector2(146, -45)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("7_664my")
@@ -69,7 +68,7 @@ debug = NodePath("../../Camera2D/Debug/debug_slimeability")
 [node name="Texture" parent="Puffs/SlimePuff" index="0"]
 texture = ExtResource("7_oa07g")
 
-[node name="CornPuff2" parent="Puffs" instance=ExtResource("9_g3njv")]
+[node name="CornPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
 visible = false
 collision_layer = 4
 collision_mask = 3
@@ -93,4 +92,4 @@ script = ExtResource("9_r5ljn")
 player = NodePath("../../../Player")
 
 [editable path="Puffs/SlimePuff"]
-[editable path="Puffs/CornPuff2"]
+[editable path="Puffs/CornPuff"]

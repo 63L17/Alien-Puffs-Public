@@ -13,6 +13,6 @@ func _process(delta: float) -> void:
 		
 	
 func _toggled(toggled_on: bool) -> void:
-	if button_pressed : player.ability_slime = true
+	if toggled_on : player.ability_slime = true
 	else: player.ability_slime = false
 	release_focus()

@@ -27,7 +27,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	var direction := Input.get_axis("ui_left", "ui_right")
-	print(direction)
 	if direction:
 		# makes the sprite face the direction its going
 		$Sprite2D.flip_h = true if direction == -1 else false

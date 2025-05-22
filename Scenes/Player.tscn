@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dmakwt37ljb3w"]
 
-[ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Sprites/alien thing.png" id="1_4wvk8"]
+[ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Placeholders/alien thing.png" id="1_4wvk8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1blg"]
 radius = 13.0
