@@ -47,6 +47,6 @@ func _process(delta: float) -> void:
 			if(!ability_slime): #(health -1 or something) send player back to start
 				position = Vector2(-411, 108)
 		"tar":
-			pass #kills you immediately
+			position = Vector2(-411, 108) #kills you immediately
 		_:
 			pass
