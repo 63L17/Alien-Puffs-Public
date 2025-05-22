@@ -67,6 +67,19 @@ script = ExtResource("5_po7tk")
 [node name="Puffs" type="Node2D" parent="."]
 position = Vector2(-187, -77)
 
+[node name="CornPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
+visible = false
+
+[node name="DoubleJumpPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
+position = Vector2(1232, 327)
+script = ExtResource("9_a5ww1")
+
+[node name="Texture" parent="Puffs/DoubleJumpPuff" index="0"]
+z_index = -1
+
+[node name="CollisionShape2D" parent="Puffs/DoubleJumpPuff" index="1"]
+z_index = -1
+
 [node name="SlimePuff" parent="Puffs" node_paths=PackedStringArray("debug") instance=ExtResource("9_g3njv")]
 position = Vector2(3075, -133)
 script = ExtResource("7_664my")
@@ -74,13 +87,6 @@ debug = NodePath("../../Camera2D/Debug/debug_slimeability")
 
 [node name="Texture" parent="Puffs/SlimePuff" index="0"]
 texture = ExtResource("7_oa07g")
-
-[node name="CornPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
-visible = false
-
-[node name="DoubleJumpPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
-position = Vector2(1232, 327)
-script = ExtResource("9_a5ww1")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 script = ExtResource("7_skkwh")
@@ -134,5 +140,5 @@ offset_bottom = -274.0
 text = "Coins:"
 script = ExtResource("11_r4axi")
 
-[editable path="Puffs/SlimePuff"]
 [editable path="Puffs/DoubleJumpPuff"]
+[editable path="Puffs/SlimePuff"]
