@@ -8,6 +8,9 @@ const JUMP_VELOCITY = -420.0
 @export var tilemap : TileMapLayer
 
 var ability_slime = false;
+var ability_doublejump:int = 0;
+
+var jump_counter:int = 0
 
 func _ready() -> void:
 	pass
@@ -22,9 +25,12 @@ func _physics_process(delta: float) -> void:
 		if current_damp != null : velocity += (get_gravity() - Vector2(0, 6.0)) * delta
 		else : velocity += get_gravity() * delta
 		
-
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	# jumping
+	if is_on_floor(): jump_counter = 0
+	
+	if Input.is_action_just_pressed("ui_accept") and jump_counter < ability_doublejump + 1:
 		velocity.y = JUMP_VELOCITY
+		jump_counter += 1
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
