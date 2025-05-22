@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvxhdh1c4rbmb"]
+
+[ext_resource type="Script" path="res://Scripts/CornPuff.gd" id="1_ih7yw"]
+[ext_resource type="Texture2D" uid="uid://dlm38lcm82kkh" path="res://Assets/Sprites/puffs_normal.png" id="2_u60p5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_584so"]
+radius = 26.4843
+
+[node name="CornPuff" type="Area2D"]
+script = ExtResource("1_ih7yw")
+
+[node name="Texture" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.153)
+texture = ExtResource("2_u60p5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_584so")

@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://dmakwt37ljb3w"]
 
-[ext_resource type="Texture2D" uid="uid://bwoge38l1muw8" path="res://Assets/Sprites/Huge oiled up alien with big gyatt.png" id="1_skdog"]
+[ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Sprites/alien thing.png" id="1_4wvk8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1blg"]
-radius = 15.0
-height = 36.0
+radius = 13.0
+height = 44.0
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -16,6 +16,6 @@ shape = SubResource("CapsuleShape2D_t1blg")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(3, -6)
-scale = Vector2(0.996667, 0.93)
-texture = ExtResource("1_skdog")
+position = Vector2(0, -4)
+scale = Vector2(0.952001, 1)
+texture = ExtResource("1_4wvk8")
