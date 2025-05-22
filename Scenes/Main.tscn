@@ -1,12 +1,14 @@
-[gd_scene load_steps=12 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=13 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="PackedScene" uid="uid://dbgwysviyq4ax" path="res://Scenes/Platform.tscn" id="2_pdf2x"]
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qey5q"]
 [ext_resource type="Script" path="res://Scripts/CornPuff.gd" id="4_uxgfm"]
 [ext_resource type="Texture2D" uid="uid://dlm38lcm82kkh" path="res://Assets/Sprites/puffs_normal.png" id="5_3rgov"]
+[ext_resource type="Script" path="res://Scenes/TileMap.gd" id="5_po7tk"]
 [ext_resource type="Texture2D" uid="uid://d1fgn3ahmsoau" path="res://Assets/maptiles/Sprite-0004-1.png" id="7_l8taq"]
 [ext_resource type="Script" path="res://Scenes/Camera2d.gd" id="7_skkwh"]
+[ext_resource type="Script" path="res://Scenes/debug_slimeability.gd" id="9_r5ljn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("7_l8taq")
@@ -35,21 +37,6 @@ custom_data_layer_1/name = "tile_type"
 custom_data_layer_1/type = 4
 sources/0 = SubResource("TileSetAtlasSource_v4pwy")
 
-[sub_resource type="GDScript" id="GDScript_xxgqe"]
-script/source = "extends TileMapLayer
-
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_wt0qx"]
 radius = 26.4843
 
@@ -69,7 +56,7 @@ scale = Vector2(1.00265, 1.10319)
 [node name="TileMap" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD6/wQAAAABAAAAAAD7/wQAAAABAAAAAAD8/wQAAAABAAAAAAD9/wQAAAABAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAABAAAAAAADAAQAAAABAAAAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAABAAAAAAAHAAQAAAABAAAAAAAIAAQAAAABAAAAAAAJAAQAAAABAAAAAAD6/wMAAAABAAAAAAD7/wMAAAABAAAAAAD8/wMAAAABAAAAAAD9/wMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAABAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAIAP7/AAADAAAAAAADAP//AAADAAAAAAD9////AAADAAAAAAAAAAAAAAADAAAAAAABAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAP//AAAAAAAAAAAAAPz/AAADAAAAAAD//wAAAAADAAAAAAD+/wAAAAAAAAAAAAD+/wIAAAACAAAAAAD//wIAAAACAAAAAAAAAAIAAAACAAAAAAABAAIAAAACAAAAAAABAAMAAAACAAAAAAAAAAMAAAACAAAAAAD//wMAAAACAAAAAAD+/wMAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_mo44l")
-script = SubResource("GDScript_xxgqe")
+script = ExtResource("5_po7tk")
 
 [node name="CornPuff" type="Area2D" parent="."]
 scale = Vector2(1.045, 1.045)
@@ -92,9 +79,11 @@ target = NodePath("../Player")
 
 [node name="Debug" type="Node2D" parent="Camera2D"]
 
-[node name="debug_slimeability" type="CheckButton" parent="Camera2D/Debug"]
+[node name="debug_slimeability" type="CheckButton" parent="Camera2D/Debug" node_paths=PackedStringArray("player")]
 offset_left = -559.0
 offset_top = -308.0
 offset_right = -515.0
 offset_bottom = -284.0
 text = "slime ability"
+script = ExtResource("9_r5ljn")
+player = NodePath("../../../Player")
