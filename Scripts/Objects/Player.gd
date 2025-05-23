@@ -8,6 +8,7 @@ const JUMP_TERMINATION_MULTIPLIER = 3
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
 @onready var coyote_timer = $CoyoteTimer
+@onready var sprite = $Sprite2D
 
 var ability_slime = false
 var ability_doublejump:int = 0
@@ -66,3 +67,10 @@ func _process(_delta: float) -> void:
 			position = Vector2(-358, 112) #kills you immediately
 		_:
 			pass
+	
+func update_sprite():
+	if ability_slime:
+		sprite.set_texture(load("res://Assets/Placeholders/Huge oiled up alien with big gyatt.png"))
+	else:
+		sprite.set_texture(load("res://Assets/Placeholders/alien thing.png"))
+	

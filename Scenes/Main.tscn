@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=22 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="1_2di17"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="4_77eql"]
 [ext_resource type="Script" path="res://Scripts/TileMap.gd" id="5_po7tk"]
 [ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
-[ext_resource type="Script" path="res://Scripts/Objects/CoyoteTimer.gd" id="7_lnvma"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="9_a5ww1"]
@@ -91,20 +90,16 @@ platform_floor_layers = 4294967289
 script = ExtResource("2_qey5q")
 tilemap = NodePath("../Level00/TileMap")
 
-[node name="CoyoteTimer" type="Timer" parent="Player"]
-wait_time = 0.05
-one_shot = true
-script = ExtResource("7_lnvma")
-
 [node name="Puffs" type="Node2D" parent="."]
 position = Vector2(-187, -77)
 
 [node name="CornPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
 visible = false
 
-[node name="DoubleJumpPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
+[node name="DoubleJumpPuff" parent="Puffs" node_paths=PackedStringArray("debug") instance=ExtResource("9_g3njv")]
 position = Vector2(1082, 281)
 script = ExtResource("9_a5ww1")
+debug = NodePath("../../Camera2D/Debug/debug_doublejumpability")
 
 [node name="Texture" parent="Puffs/DoubleJumpPuff" index="0"]
 z_index = -1

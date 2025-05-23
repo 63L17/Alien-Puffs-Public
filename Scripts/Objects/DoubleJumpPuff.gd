@@ -4,7 +4,7 @@ extends "res://Scripts/Objects/CornPuff.gd"
 
 func collect_effect() -> void:
 	player.ability_doublejump = 1
-	#player.texture to be implemented in Player.gd
+	player.update_sprite()
 	debug.set_pressed_no_signal(true)
 
 # Called when the node enters the scene tree for the first time.

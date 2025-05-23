@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://dmakwt37ljb3w"]
+[gd_scene load_steps=4 format=3 uid="uid://dmakwt37ljb3w"]
 
 [ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Placeholders/alien thing.png" id="1_4wvk8"]
+[ext_resource type="Script" path="res://Scripts/Objects/CoyoteTimer.gd" id="2_7tt2l"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1blg"]
 radius = 23.0
@@ -20,3 +21,8 @@ texture_filter = 1
 position = Vector2(0, -4)
 scale = Vector2(0.952001, 1)
 texture = ExtResource("1_4wvk8")
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+script = ExtResource("2_7tt2l")
