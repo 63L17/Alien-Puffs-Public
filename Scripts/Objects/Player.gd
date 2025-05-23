@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -420.0
+const JUMP_VELOCITY = -430.0
 
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
