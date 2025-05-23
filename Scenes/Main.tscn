@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=22 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="1_2di17"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="4_77eql"]
 [ext_resource type="Script" path="res://Scripts/TileMap.gd" id="5_po7tk"]
 [ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
+[ext_resource type="Script" path="res://Scripts/Objects/CoyoteTimer.gd" id="7_lnvma"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="9_a5ww1"]
@@ -14,17 +15,18 @@
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="9_r5ljn"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="11_dr7ga"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="11_ho16k"]
-[ext_resource type="Script" path="res://Scenes/coins_count.gd" id="11_r4axi"]
-[ext_resource type="Script" path="res://Scenes/debug_flyability.gd" id="14_hkr1o"]
+[ext_resource type="Script" path="res://Scripts/Debug/coins_count.gd" id="11_r4axi"]
+[ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="14_hkr1o"]
+[ext_resource type="Script" path="res://Scripts/Debug/jump_counte.gd" id="18_lmo6m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("3_lqnqv")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 0:0/0/custom_data_1 = "ground"
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 1:0/0/custom_data_1 = "ground"
 2:0/0 = 0
 2:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-37.5, -37.5, 37.5, -37.5, 37.5, 37.5, -37.5, 37.5)
@@ -80,11 +82,16 @@ texture = ExtResource("1_2di17")
 flip_h = true
 
 [node name="Player" parent="." node_paths=PackedStringArray("tilemap") groups=["Player"] instance=ExtResource("1_7120h")]
-position = Vector2(-358, 112)
+position = Vector2(-359, 118)
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289
 script = ExtResource("2_qey5q")
 tilemap = NodePath("../Level00/TileMap")
+
+[node name="CoyoteTimer" type="Timer" parent="Player"]
+wait_time = 0.05
+one_shot = true
+script = ExtResource("7_lnvma")
 
 [node name="Puffs" type="Node2D" parent="."]
 position = Vector2(-187, -77)
@@ -163,6 +170,17 @@ offset_right = -281.0
 offset_bottom = -274.0
 text = "Coins:"
 script = ExtResource("11_r4axi")
+
+[node name="jump_counte" type="TextEdit" parent="Camera2D/Debug" node_paths=PackedStringArray("player")]
+visible = false
+layout_mode = 0
+offset_left = -401.0
+offset_top = -262.0
+offset_right = -280.0
+offset_bottom = -222.0
+text = "fdsafadsf"
+script = ExtResource("18_lmo6m")
+player = NodePath("../../../Player")
 
 [editable path="Puffs/DoubleJumpPuff"]
 [editable path="Puffs/SlimePuff"]

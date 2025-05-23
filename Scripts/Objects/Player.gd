@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -420.0
 
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
+@onready var coyote_timer = $CoyoteTimer
 
 var ability_slime = false
 var ability_doublejump:int = 0
@@ -27,9 +28,9 @@ func _physics_process(delta: float) -> void:
 		else : velocity += get_gravity() * delta
 		
 	# jumping
-	if is_on_floor(): jump_counter = 0
+	if is_on_floor() : jump_counter = 0
 	
-	if Input.is_action_just_pressed("ui_accept") and jump_counter < ability_doublejump + ability_fly * 999 + 1:
+	if Input.is_action_just_pressed("ui_accept") and (jump_counter < ability_doublejump + ability_fly * 999 + 1 or !coyote_timer.is_stopped()):
 		velocity.y = JUMP_VELOCITY
 		jump_counter += 1
 
@@ -43,10 +44,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, current_damp * delta)
 		
-
+	var was_on_floor = is_on_floor()
+	
 	move_and_slide()
 	
-func _process(delta: float) -> void:
+	if was_on_floor && !is_on_floor():
+		coyote_timer.start()
+	
+func _process(_delta: float) -> void:
 	# detect tiles
 	var ground_type = tilemap.get_tile_custom_string_value(position, "tile_type")
 	match ground_type:
