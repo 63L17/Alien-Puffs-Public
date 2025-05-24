@@ -118,6 +118,12 @@ position = Vector2(-187, -77)
 [node name="CornPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
 visible = false
 
+[node name="EasterEggPuff" parent="Puffs" instance=ExtResource("9_g3njv")]
+position = Vector2(6946, 719)
+rotation = -2.98277
+scale = Vector2(5, 5)
+skew = -0.268781
+
 [node name="DoubleJumpPuff" parent="Puffs" node_paths=PackedStringArray("debug") instance=ExtResource("9_g3njv")]
 position = Vector2(-197, 719)
 script = ExtResource("9_a5ww1")

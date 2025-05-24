@@ -3,6 +3,7 @@ extends Area2D
 @onready var player = get_node("/root/Main/Player")
 
 func collect_effect() -> void:
+	# *starts twearking HARD
 	pass
 
 func _ready():
