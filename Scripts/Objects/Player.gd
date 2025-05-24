@@ -35,6 +35,9 @@ func _physics_process(delta: float) -> void:
 	# jumping
 	if is_on_floor() : jump_counter = 0
 	
+	#if coyote_timer.is_stopped() and !is_on_floor():
+	#	jump_counter += 1
+		
 	if Input.is_action_just_pressed("ui_accept") and (jump_counter < ability_doublejump + ability_fly * 999 + 1 or !coyote_timer.is_stopped()):
 		velocity.y = JUMP_VELOCITY
 		jump_counter += 1
