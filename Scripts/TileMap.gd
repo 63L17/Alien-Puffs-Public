@@ -29,27 +29,20 @@ func get_tile_custom_string_value(local_position: Vector2, value_name: String) -
 func ramdomize_tile_texture() -> void:
 	
 	var ground_tiles = get_used_cells_by_id(2, Vector2i(0, 0))
-	var w1 = 862
-	var w2 = 100
-	var w3 = 30
-	var w4 = 1
-	var w5 = 6
-	var w6 = 1
-	var tile_atlas= Vector2(0,0)
+	var weights = [862, 100, 30, 1, 6, 1]
+	var tiles_vectors = [Vector2(0,0),Vector2(1,0),Vector2(2,0),Vector2(3,0),Vector2(0,1),Vector2(1,1)]
+
 	for i in ground_tiles.size() :
 		var weight = randi() % 1000 + 1
-		if weight <= w1:
-			tile_atlas= Vector2(0,0)
-		elif weight <= w1+w2:
-			tile_atlas= Vector2(1,0)
-		elif weight <= w1+w2+w3:
-			tile_atlas= Vector2(2,0)
-		elif weight <= w1+w2+w3+w4:
-			tile_atlas= Vector2(3,0)
-		elif weight <= w1+w2+w3+w4+w5:
-			tile_atlas= Vector2(0,1)
-		else:
-			tile_atlas = Vector2(1,1)
+
+		var j = -1
+		var current_weight = 0
+		
+		while weight >= current_weight:
+			j = j+1
+			current_weight = current_weight + weights[j]
+			
+		var tile_atlas = tiles_vectors[j]
 		set_cell(ground_tiles[i], 2, tile_atlas)
 
 func _ready() -> void:
