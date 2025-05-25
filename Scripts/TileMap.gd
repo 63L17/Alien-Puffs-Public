@@ -48,7 +48,7 @@ func ramdomize_tile_texture() -> void:
 		var j = -1
 		var current_weight = 0
 		
-		while weight >= current_weight:
+		while weight >= current_weight and j < 5:
 			j = j+1
 			current_weight += weights[j]
 			

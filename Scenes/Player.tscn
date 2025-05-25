@@ -23,6 +23,6 @@ scale = Vector2(0.952001, 1)
 texture = ExtResource("1_4wvk8")
 
 [node name="CoyoteTimer" type="Timer" parent="."]
-wait_time = 0.05
+wait_time = 0.15
 one_shot = true
 script = ExtResource("2_7tt2l")

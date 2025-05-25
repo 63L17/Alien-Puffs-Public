@@ -1,14 +1,14 @@
-[gd_scene load_steps=29 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=30 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="1_2di17"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_qey5q"]
 [ext_resource type="Texture2D" uid="uid://cwvcfsbvou5io" path="res://Assets/maptiles/Sprite-0004.png" id="3_lqnqv"]
-[ext_resource type="Texture2D" uid="uid://b36yyrroxghvm" path="res://Assets/maptiles/tile_main.png" id="3_qtf6f"]
+[ext_resource type="Texture2D" uid="uid://cwxa7u6id0e3k" path="res://Assets/maptiles/tile_main.png" id="3_qtf6f"]
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="4_77eql"]
 [ext_resource type="Texture2D" uid="uid://sfmyieco0oop" path="res://Assets/maptiles/Sprite-0005.png" id="5_88rxe"]
 [ext_resource type="Script" path="res://Scripts/TileMap.gd" id="5_po7tk"]
-[ext_resource type="Texture2D" uid="uid://4b8qgv0b1hod" path="res://Assets/maptiles/enemy_placeholder.jpg" id="5_sx45q"]
+[ext_resource type="Texture2D" uid="uid://b5k3y66uk54v2" path="res://Assets/maptiles/enemy_placeholder.jpg" id="5_sx45q"]
 [ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://Scripts/Debug/coins_count.gd" id="11_r4axi"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="14_hkr1o"]
 [ext_resource type="Script" path="res://Scripts/Debug/jump_counte.gd" id="18_lmo6m"]
+[ext_resource type="Script" path="res://Scenes/coyote_timer.gd" id="22_alvoo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4pwy"]
 texture = ExtResource("3_lqnqv")
@@ -380,12 +381,23 @@ script = ExtResource("11_r4axi")
 [node name="jump_counte" type="TextEdit" parent="Camera2D/Debug" node_paths=PackedStringArray("player")]
 visible = false
 layout_mode = 0
-offset_left = -401.0
-offset_top = -262.0
-offset_right = -280.0
-offset_bottom = -222.0
+offset_left = -286.0
+offset_top = -204.0
+offset_right = -165.0
+offset_bottom = -159.0
 text = "fdsafadsf"
 script = ExtResource("18_lmo6m")
+player = NodePath("../../../Player")
+
+[node name="coyote timer" type="TextEdit" parent="Camera2D/Debug" node_paths=PackedStringArray("player")]
+visible = false
+layout_mode = 0
+offset_left = -285.0
+offset_top = -156.0
+offset_right = -164.0
+offset_bottom = -116.0
+text = "coyote(i hate u so much)"
+script = ExtResource("22_alvoo")
 player = NodePath("../../../Player")
 
 [node name="Ben\'s notes" type="Node" parent="Camera2D/Debug"]

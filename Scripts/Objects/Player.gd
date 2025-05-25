@@ -5,6 +5,7 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
 
+
 # 假设 tilemap 是你场景中的 TileMap 节点
 @export var tilemap : TileMapLayer
 @onready var coyote_timer = $CoyoteTimer
@@ -33,14 +34,18 @@ func _physics_process(delta: float) -> void:
 	current_damp += ground_roughness
 		
 	# jumping
-	if is_on_floor() : jump_counter = 0
+	var is_on_floor_coyote:bool = is_on_floor() or (!coyote_timer.is_stopped())
 	
-	#if coyote_timer.is_stopped() and !is_on_floor():
-	#	jump_counter += 1
-		
-	if Input.is_action_just_pressed("ui_accept") and (jump_counter < ability_doublejump + ability_fly * 999 + 1 or !coyote_timer.is_stopped()):
+	#初始位置判断
+	#on floor
+	if is_on_floor_coyote : jump_counter = 0
+	#falling (without jumping)
+	elif jump_counter == 0 and velocity.y > 0 : jump_counter = 1
+	
+	if Input.is_action_just_pressed("ui_accept") and jump_counter < ability_doublejump + ability_fly * 999 + 1:
 		velocity.y = JUMP_VELOCITY
 		jump_counter += 1
+		
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
@@ -56,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if was_on_floor && !is_on_floor():
+	if was_on_floor && !is_on_floor() && velocity.y > 0:
 		coyote_timer.start()
 	
 func _process(_delta: float) -> void:
@@ -77,3 +82,5 @@ func update_sprite():
 	else:
 		sprite.set_texture(load("res://Assets/Placeholders/alien thing.png"))
 	
+func isonfloorcoyote() -> bool: 
+	return is_on_floor() or !coyote_timer.is_stopped()
