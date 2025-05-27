@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dmakwt37ljb3w"]
+[gd_scene load_steps=5 format=3 uid="uid://dmakwt37ljb3w"]
 
 [ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Placeholders/alien thing.png" id="1_4wvk8"]
 [ext_resource type="Script" path="res://Scripts/Objects/CoyoteTimer.gd" id="2_7tt2l"]
+[ext_resource type="Texture2D" uid="uid://bqknfopdmpkpd" path="res://Assets/Placeholders/White_Circle.svg.png" id="3_lodv7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1blg"]
 radius = 23.0
@@ -26,3 +27,9 @@ texture = ExtResource("1_4wvk8")
 wait_time = 0.15
 one_shot = true
 script = ExtResource("2_7tt2l")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.0943044, 0.0943044, 0.0943044, 1)
+energy = 2.45
+shadow_enabled = true
+texture = ExtResource("3_lodv7")
