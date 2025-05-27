@@ -4,6 +4,8 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
+const ACCELERATION = 1000.0
+const DECELERATION = 800.0
 
 
 # 假设 tilemap 是你场景中的 TileMap 节点
@@ -49,13 +51,11 @@ func _physics_process(delta: float) -> void:
 
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
-		# makes the sprite face the direction its going
-		$Sprite2D.flip_h = true if direction == -1 else false
-		
-		if SPEED - current_damp * delta < 0 : velocity.x = 0
-		else : velocity.x = direction * (SPEED - current_damp * delta)
+	#Ben's code <3
+		$Sprite2D.flip_h = direction < 0
+		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, current_damp * delta)
+		velocity.x = move_toward(velocity.x, 0, DECELERATION * delta)	
 		
 	var was_on_floor = is_on_floor()
 	
