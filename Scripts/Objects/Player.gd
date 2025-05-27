@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
-const ACCELERATION = 1000.0
+const ACCELERATION = 2000.0
 const DECELERATION = 800.0
 
 
