@@ -265,7 +265,7 @@ script = ExtResource("5_po7tk")
 
 [node name="MovingRange" type="Node2D" parent="Level00"]
 z_index = 3
-position = Vector2(-1128, 80)
+position = Vector2(-1127, 93)
 
 [node name="MovingRange" type="Sprite2D" parent="Level00/MovingRange"]
 z_index = 1
