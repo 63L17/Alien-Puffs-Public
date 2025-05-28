@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Placeholders/alien thing.png" id="1_4wvk8"]
 [ext_resource type="Script" path="res://Scripts/Objects/CoyoteTimer.gd" id="2_7tt2l"]
-[ext_resource type="Texture2D" uid="uid://bqknfopdmpkpd" path="res://Assets/Placeholders/White_Circle.svg.png" id="3_lodv7"]
+[ext_resource type="Texture2D" uid="uid://dp3darnxcigo1" path="res://Assets/Placeholders/White_Circle.svg.png" id="3_lodv7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1blg"]
 radius = 23.0

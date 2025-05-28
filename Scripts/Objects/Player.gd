@@ -25,7 +25,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var current_damp = tilemap.get_tile_custom_float_value(position, "damp")
 	#kinda placeholder ground roughness can be implemented in the future
-	var ground_roughness = 1000
+	var ground_roughness = 500
 	
 	if velocity.y < 0 && !Input.is_action_pressed("ui_accept"):
 		velocity.y += get_gravity().y * JUMP_TERMINATION_MULTIPLIER * delta
@@ -54,8 +54,8 @@ func _physics_process(delta: float) -> void:
 	#Ben's code <3
 		$Sprite2D.flip_h = direction < 0
 		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
-	else:
-		velocity.x = move_toward(velocity.x, 0, DECELERATION * delta)	
+	elif is_on_floor(): velocity.x = move_toward(velocity.x, 0, (DECELERATION + current_damp) * delta)	
+	else: velocity.x = move_toward(velocity.x, 0, DECELERATION * delta)	
 		
 	var was_on_floor = is_on_floor()
 	
