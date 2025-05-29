@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbi4n5ruxcpnq"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wcmkr"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+
+[node name="Shadow" type="LightOccluder2D"]
+occluder = SubResource("OccluderPolygon2D_wcmkr")
