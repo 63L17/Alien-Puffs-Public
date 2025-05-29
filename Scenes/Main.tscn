@@ -251,7 +251,7 @@ sources/2 = SubResource("TileSetAtlasSource_3w804")
 sources/1 = SubResource("TileSetAtlasSource_gfvr8")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_nwv2b"]
-polygon = PackedVector2Array(-1442, -352, -1431, 87, -607, 101, -588, 38, 541, 38, 556, 169, 683, 176, 698, 303, -1561, 286, -1556, -350)
+polygon = PackedVector2Array(-1431, -349, -1432, 103, -596, 103, -597, 37, 541, 38, 556, 169, 683, 176, 698, 303, -1561, 286, -1556, -350)
 
 [node name="Main" type="Node2D"]
 position = Vector2(450, 298)
