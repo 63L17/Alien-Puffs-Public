@@ -29,8 +29,7 @@ one_shot = true
 script = ExtResource("2_7tt2l")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
-color = Color(0.0943044, 0.0943044, 0.0943044, 1)
-energy = 9.69
+color = Color(0.386538, 0.741006, 0.319447, 1)
+energy = 0.5
 shadow_enabled = true
 texture = ExtResource("3_3rmva")
-texture_scale = 2.0
