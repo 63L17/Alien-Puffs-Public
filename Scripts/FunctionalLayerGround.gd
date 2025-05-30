@@ -1,10 +1,9 @@
 extends TileMapLayer
 
 
-func get_tile_custom_float_value(local_position: Vector2, value_name: String) -> float:
+func get_tile_custom_float_value(tile_coords: Vector2, value_name: String) -> float:
 	#啦啦啦123
-	var cell_coords := local_to_map(local_position)
-	var tile_data = get_cell_tile_data(cell_coords)
+	var tile_data = get_cell_tile_data(tile_coords)
 	if tile_data == null : return 0 # 处理tile为null
 	
 	var custom_value = tile_data.get_custom_data(value_name)
@@ -14,10 +13,8 @@ func get_tile_custom_float_value(local_position: Vector2, value_name: String) ->
 	print("sex 4(should be impossible)")
 	return 0  # fallback
 	
-func get_tile_custom_bool_value(local_position: Vector2, value_name: String) -> bool:
-	#啦啦啦123
-	var cell_coords := local_to_map(local_position)
-	var tile_data = get_cell_tile_data(cell_coords)
+func get_tile_custom_bool_value(tile_coords: Vector2, value_name: String) -> bool:
+	var tile_data = get_cell_tile_data(tile_coords)
 	if tile_data == null : return false # 处理tile为null
 	
 	var custom_value = tile_data.get_custom_data(value_name)
@@ -27,9 +24,8 @@ func get_tile_custom_bool_value(local_position: Vector2, value_name: String) -> 
 	print("sex 4(should be impossible)")
 	return false # fallback
 
-func get_tile_custom_string_value(local_position: Vector2, value_name: String) -> String:
-	var cell_coords := local_to_map(local_position)
-	var tile_data = get_cell_tile_data(cell_coords)
+func get_tile_custom_string_value(tile_coords: Vector2, value_name: String) -> String:
+	var tile_data = get_cell_tile_data(tile_coords)
 	if tile_data == null : return "" # 处理tile为null
 	
 	var custom_value = tile_data.get_custom_data(value_name)

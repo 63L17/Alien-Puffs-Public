@@ -23,7 +23,7 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	var current_damp = tilemap.get_tile_custom_float_value(position, "damp")
+	var current_damp = tilemap.get_tile_custom_float_value(tilemap.local_to_map(position), "damp")
 	#kinda placeholder ground roughness can be implemented in the future
 	var ground_roughness = 500
 	
@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	
 func _process(_delta: float) -> void:
 	# detect tiles
-	var ground_type = tilemap.get_tile_custom_string_value(position, "tile_type")
+	var ground_type = tilemap.get_tile_custom_string_value(tilemap.local_to_map(position), "tile_type")
 	match ground_type:
 		"slime":
 			if(!ability_slime): #(health -1 or something) send player back to start

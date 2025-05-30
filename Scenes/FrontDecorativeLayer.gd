@@ -1,6 +1,6 @@
 extends TileMapLayer
 
-@onready var tilemap = get_node("/root/Main/Level00/TileMap")
+@onready var tilemap = get_node("/root/Main/Level00/FunctionalLayerGround")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -16,6 +16,6 @@ func add_shadow_to_ground_tiles() -> void:
 	
 
 	for i in shadow_tiles.size() :
-		var is_shadowed = tilemap.get_tile_custom_bool_value(map_to_local(shadow_tiles[i]), "is_shadowed")
+		var is_shadowed = tilemap.get_tile_custom_bool_value(shadow_tiles[i], "is_shadowed")
 		if is_shadowed: set_cell(shadow_tiles[i], 0, Vector2i(0, 0), 1)
 		
