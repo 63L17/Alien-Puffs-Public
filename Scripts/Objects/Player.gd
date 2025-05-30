@@ -16,6 +16,8 @@ const DECELERATION = 600.0
 var ability_slime = false
 var ability_doublejump:int = 0
 var ability_fly:int = 0
+var ground_type
+var on_ladder
 
 var jump_counter:int = 0
 
@@ -24,21 +26,33 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var current_damp = tilemap.get_tile_custom_float_value(tilemap.local_to_map(position), "damp")
+	#HELP ME!!! 
+	#TODO: double jump doesnt work off ladders, smh not too big ofand issue
+	#TODO: make the ladder toranslpart trans parent so it can go in the slime
+	#TODO: make the ladder look good, if only I had a cute artist gf...
+
+	var current_damp = tilemap.get_tile_custom_float_value(position, "damp")
 	#kinda placeholder ground roughness can be implemented in the future
 	var ground_roughness = 500
-	
-	if velocity.y < 0 && !Input.is_action_pressed("ui_accept"):
-		velocity.y += get_gravity().y * JUMP_TERMINATION_MULTIPLIER * delta
+
+
+	if on_ladder:
+		ladder_process()
 	else:
-		if current_damp != null : velocity += (get_gravity() - Vector2(0, 7.0)) * delta
-		else : velocity += get_gravity() * delta
-		
+		#idk why I have this gpt said so so...
+		if velocity.y < 0 && !Input.is_action_pressed("ui_accept"):
+			velocity.y += get_gravity().y * JUMP_TERMINATION_MULTIPLIER * delta
+		else:
+			if current_damp != null : velocity += (get_gravity() - Vector2(0, 7.0)) * delta
+			else : velocity += get_gravity() * delta
+
+
 	current_damp += ground_roughness
 		
 	# jumping
 	var is_on_floor_coyote:bool = is_on_floor() or (!coyote_timer.is_stopped())
 	
-	#初始位置判断
+	#初始位置判断 <- ahh I understand now!!
 	#on floor
 	if is_on_floor_coyote : jump_counter = 0
 	#falling (without jumping)
@@ -63,18 +77,34 @@ func _physics_process(delta: float) -> void:
 	
 	if was_on_floor && !is_on_floor() && velocity.y > 0:
 		coyote_timer.start()
+
+
+func ladder_process() -> void:
+	#  vertical motion on ladder
+	if Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_accept"):
+		velocity.y = -SPEED
+	elif Input.is_action_pressed("ui_down"):
+		velocity.y = SPEED
+	else:
+		velocity.y = 0  # Stay on ladder when no vertical input thanks gpt
+
 	
 func _process(_delta: float) -> void:
 	# detect tiles
 	var ground_type = tilemap.get_tile_custom_string_value(tilemap.local_to_map(position), "tile_type")
+	ground_type = tilemap.get_tile_custom_string_value(position, "tile_type")
+	on_ladder = false #dayo
 	match ground_type:
 		"slime":
 			if(!ability_slime): #(health -1 or something) send player back to start
 				position = Vector2(-358, 112)
 		"tar":
-			position = Vector2(-358, 112) #kills you immediately
+			position = Vector2(-358, 112) #kills you immediately 
+			#TODO: add actual death function that resets ur score and stuff lol
+		"ladder":
+			on_ladder = true #dayo
 		_:
-			pass
+			pass 
 	
 func update_sprite():
 	if ability_slime:
