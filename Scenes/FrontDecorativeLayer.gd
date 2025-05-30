@@ -1,6 +1,6 @@
 extends TileMapLayer
 
-@onready var tilemap = get_node("/root/Main/Level00/FunctionalLayerGround")
+@onready var tilemap = get_node("/root/Main/Level00/GroundFunctionalLayer")
 
 
 # Called when the node enters the scene tree for the first time.

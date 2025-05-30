@@ -30,8 +30,7 @@ func _physics_process(delta: float) -> void:
 	#TODO: double jump doesnt work off ladders, smh not too big ofand issue
 	#TODO: make the ladder toranslpart trans parent so it can go in the slime
 	#TODO: make the ladder look good, if only I had a cute artist gf...
-
-	var current_damp = tilemap.get_tile_custom_float_value(position, "damp")
+	
 	#kinda placeholder ground roughness can be implemented in the future
 	var ground_roughness = 500
 
