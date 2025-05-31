@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	#TODO: make the ladder look good, if only I had a cute artist gf...
 	
 	#kinda placeholder ground roughness can be implemented in the future
-	var ground_roughness = 500
+	var ground_roughness = 0
 
 
 	if on_ladder:
@@ -91,7 +91,6 @@ func ladder_process() -> void:
 func _process(_delta: float) -> void:
 	# detect tiles
 	var ground_type = tilemap.get_tile_custom_string_value(tilemap.local_to_map(position), "tile_type")
-	ground_type = tilemap.get_tile_custom_string_value(position, "tile_type")
 	on_ladder = false #dayo
 	match ground_type:
 		"slime":
