@@ -35,7 +35,7 @@ func get_tile_custom_string_value(tile_coords: Vector2, value_name: String) -> S
 	print("sex 4(should be impossible)")
 	return ""  # fallback
 
-func ramdomize_tile_texture() -> void:
+func set_ground_texture() -> void:
 	# TODO: dict implementation
 	
 	var ground_tiles = get_used_cells_by_id(2, Vector2i(0, 0))
@@ -63,6 +63,21 @@ func ramdomize_tile_texture() -> void:
 			
 		var tile_atlas = tiles_vectors[j]
 		set_cell(ground_tiles[i], 2, tile_atlas)
+		
+	# set slime texture
+	var slime_ground_atlas = Vector2i(3, 1)
+	var slime_sky_atlas = Vector2i(2, 2)
+	
+	for i in ground_tiles.size() :
+		var tile_coords = ground_tiles[i]
+		var tile_coords_up = Vector2i(0, -1) + tile_coords
+		var tile_coords_down = Vector2i(0, 1) + tile_coords
+		if get_tile_custom_string_value(tile_coords_up, "tile_type") == "slime":
+			set_cell(tile_coords_up, 2, slime_ground_atlas)
+		if get_tile_custom_string_value(tile_coords_down, "tile_type") == "slime":
+			set_cell(tile_coords_down, 2, slime_sky_atlas)
+		
 
 func _ready() -> void:
-	ramdomize_tile_texture()
+	set_ground_texture()
+	
