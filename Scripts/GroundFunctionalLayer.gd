@@ -36,20 +36,20 @@ func get_tile_custom_string_value(tile_coords: Vector2, value_name: String) -> S
 	return ""  # fallback
 
 func set_ground_texture() -> void:
-	# TODO: dict implementation
-	
 	var ground_tiles = get_used_cells_by_id(2, Vector2i(0, 0))
-	var weight_dict = {
-		# TODO: comment label each tile
-		Vector2(0,0) : 862, 
-		Vector2(1,0) : 100, 
-		Vector2(2,0) : 30,
-		Vector2(3,0) : 1,
-		Vector2(0,1) : 6,
-		Vector2(1,1) : 1
-	}
-	var weights = [862, 100, 30, 1, 6, 1]
-	var tiles_vectors = [Vector2(0,0),Vector2(1,0),Vector2(2,0),Vector2(3,0),Vector2(0,1),Vector2(1,1)]
+
+	var weightsdict = {}
+	
+	var tile_main_source = get_tile_set().get_source(2)
+	var tile_main_size_x = tile_main_source.get_atlas_grid_size()[0]
+	var tile_main_size_y = tile_main_source.get_atlas_grid_size()[1]
+	for i in tile_main_size_x:
+		for j in tile_main_size_y:
+			var current_tile_data = tile_main_source.get_tile_data(Vector2i(i,j), 0)
+			if(current_tile_data != null):
+				var random_value_weight = current_tile_data.get_custom_data("random_weight")
+				if(random_value_weight != 0):
+					weightsdict[Vector2i(i,j)] = random_value_weight
 
 	for i in ground_tiles.size() :
 		var weight = randi() % 1000 + 1
@@ -57,11 +57,11 @@ func set_ground_texture() -> void:
 		var j = -1
 		var current_weight = 0
 		
-		while weight >= current_weight and j < 5:
+		while weight >= current_weight and j < weightsdict.size() - 1:
 			j = j+1
-			current_weight += weights[j]
+			current_weight += weightsdict.values()[j]
 			
-		var tile_atlas = tiles_vectors[j]
+		var tile_atlas = weightsdict.keys()[j]
 		set_cell(ground_tiles[i], 2, tile_atlas)
 		
 	# set slime texture
@@ -80,4 +80,3 @@ func set_ground_texture() -> void:
 
 func _ready() -> void:
 	set_ground_texture()
-	
