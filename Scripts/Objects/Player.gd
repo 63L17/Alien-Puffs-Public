@@ -45,11 +45,10 @@ func _physics_process(delta: float) -> void:
 			if current_damp != null : velocity += (get_gravity() - Vector2(0, 7.0)) * delta
 			else : velocity += get_gravity() * delta
 
-
 	current_damp += ground_roughness
 		
 	# jumping
-	var is_on_floor_coyote:bool = is_on_floor() or (!coyote_timer.is_stopped())
+	var is_on_floor_coyote:bool = is_on_floor_or_ladder() or (!coyote_timer.is_stopped())
 	
 	#初始位置判断 <- ahh I understand now!!
 	#on floor
@@ -67,14 +66,14 @@ func _physics_process(delta: float) -> void:
 	#Ben's code <3
 		$Sprite2D.flip_h = direction < 0
 		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
-	elif is_on_floor(): velocity.x = move_toward(velocity.x, 0, (DECELERATION + current_damp) * delta)	
+	elif is_on_floor_or_ladder(): velocity.x = move_toward(velocity.x, 0, (DECELERATION + current_damp) * delta)	
 	else: velocity.x = move_toward(velocity.x, 0, DECELERATION * delta)	
 		
-	var was_on_floor = is_on_floor()
+	var was_on_floor = is_on_floor_or_ladder()
 	
 	move_and_slide()
 	
-	if was_on_floor && !is_on_floor() && velocity.y > 0:
+	if was_on_floor && !is_on_floor_or_ladder() && velocity.y > 0:
 		coyote_timer.start()
 
 
@@ -110,5 +109,8 @@ func update_sprite():
 	else:
 		sprite.set_texture(load("res://Assets/Placeholders/alien thing.png"))
 	
-func isonfloorcoyote() -> bool: 
-	return is_on_floor() or !coyote_timer.is_stopped()
+func is_on_floor_or_ladder() -> bool: 
+	return is_on_floor() or on_ladder
+	
+	#isonfloorcoyote
+	
