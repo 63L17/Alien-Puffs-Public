@@ -1,15 +1,15 @@
-[gd_scene load_steps=32 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=35 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="1_2di17"]
 [ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_5vrhx"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
 [ext_resource type="Script" path="res://Scenes/FrontDecorativeLayer.gd" id="2_iumlj"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_qey5q"]
-[ext_resource type="Texture2D" uid="uid://cwxa7u6id0e3k" path="res://Assets/maptiles/tile_main.png" id="3_qtf6f"]
+[ext_resource type="Texture2D" uid="uid://b36yyrroxghvm" path="res://Assets/maptiles/tile_main.png" id="3_qtf6f"]
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="4_77eql"]
 [ext_resource type="Texture2D" uid="uid://sfmyieco0oop" path="res://Assets/maptiles/Sprite-0005.png" id="5_88rxe"]
 [ext_resource type="Script" path="res://Scripts/GroundFunctionalLayer.gd" id="5_po7tk"]
-[ext_resource type="Texture2D" uid="uid://b5k3y66uk54v2" path="res://Assets/maptiles/enemy_placeholder.jpg" id="5_sx45q"]
+[ext_resource type="Texture2D" uid="uid://4b8qgv0b1hod" path="res://Assets/maptiles/enemy_placeholder.jpg" id="5_sx45q"]
 [ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="14_hkr1o"]
 [ext_resource type="Script" path="res://Scripts/Debug/jump_counte.gd" id="18_lmo6m"]
 [ext_resource type="Script" path="res://Scenes/coyote_timer.gd" id="22_alvoo"]
+[ext_resource type="Script" path="res://Scenes/Enemy.gd" id="24_asob6"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rck3r"]
 scenes/1/scene = ExtResource("1_5vrhx")
@@ -252,6 +253,11 @@ tile_size = Vector2i(64, 64)
 sources/2 = SubResource("TileSetAtlasSource_3w804")
 sources/1 = SubResource("TileSetAtlasSource_gfvr8")
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_amvr1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72iya"]
+size = Vector2(31, 20)
+
 [node name="Main" type="Node2D"]
 position = Vector2(450, 298)
 
@@ -439,6 +445,22 @@ offset_top = -299.0
 offset_right = 10095.0
 offset_bottom = -239.0
 text = "Enemy will patrol between the blue boxes?? and maybe shoot idk"
+
+[node name="Enemy" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="Enemy"]
+collision_layer = 2
+script = ExtResource("24_asob6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy/Area2D"]
+position = Vector2(0, 12)
+scale = Vector2(30.5, 23.5)
+texture = SubResource("PlaceholderTexture2D_amvr1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/Area2D"]
+z_index = 1
+position = Vector2(1, 12)
+shape = SubResource("RectangleShape2D_72iya")
 
 [editable path="Puffs/DoubleJumpPuff"]
 [editable path="Puffs/SlimePuff"]
