@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bhvbrlphwkbd5"]
 
-[ext_resource type="Script" path="res://Scenes/Enemy.gd" id="1_2u13i"]
+[ext_resource type="Script" path="res://Scripts/Objects/Enemy.gd" id="1_2u13i"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_amvr1"]
 
@@ -8,10 +8,10 @@
 size = Vector2(31, 20)
 
 [node name="Enemy" type="Node2D"]
-position = Vector2(8991, -811)
 
 [node name="Area2D" type="Area2D" parent="."]
-collision_layer = 2
+collision_layer = 16
+collision_mask = 11
 script = ExtResource("1_2u13i")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D"]

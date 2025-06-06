@@ -3,13 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="1_2di17"]
 [ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_5vrhx"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_7120h"]
-[ext_resource type="Script" path="res://Scenes/FrontDecorativeLayer.gd" id="2_iumlj"]
+[ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_iumlj"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_qey5q"]
-[ext_resource type="Texture2D" uid="uid://b36yyrroxghvm" path="res://Assets/maptiles/tile_main.png" id="3_qtf6f"]
+[ext_resource type="Texture2D" uid="uid://cwxa7u6id0e3k" path="res://Assets/maptiles/tile_main.png" id="3_qtf6f"]
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="4_77eql"]
 [ext_resource type="Texture2D" uid="uid://sfmyieco0oop" path="res://Assets/maptiles/Sprite-0005.png" id="5_88rxe"]
-[ext_resource type="Script" path="res://Scripts/GroundFunctionalLayer.gd" id="5_po7tk"]
-[ext_resource type="Texture2D" uid="uid://4b8qgv0b1hod" path="res://Assets/maptiles/enemy_placeholder.jpg" id="5_sx45q"]
+[ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_po7tk"]
+[ext_resource type="Texture2D" uid="uid://b5k3y66uk54v2" path="res://Assets/maptiles/enemy_placeholder.jpg" id="5_sx45q"]
 [ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
@@ -449,10 +449,11 @@ offset_right = 10095.0
 offset_bottom = -239.0
 text = "Enemy will patrol between the blue boxes?? and maybe shoot idk"
 
-[node name="Enemy" parent="." instance=ExtResource("24_elmc3")]
-
 [node name="Enemy2" parent="." instance=ExtResource("24_elmc3")]
-position = Vector2(9504, -356)
+position = Vector2(9497, -354)
+
+[node name="Enemy" parent="." instance=ExtResource("24_elmc3")]
+position = Vector2(8988, -803)
 
 [editable path="Puffs/DoubleJumpPuff"]
 [editable path="Puffs/SlimePuff"]

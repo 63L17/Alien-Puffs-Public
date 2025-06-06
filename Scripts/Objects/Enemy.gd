@@ -7,6 +7,7 @@ const END = Vector2(200, 0)
 var direction = 1
 
 func _ready():
+	body_entered.connect(_on_body_entered)
 	position = START
 
 func _process(delta):
