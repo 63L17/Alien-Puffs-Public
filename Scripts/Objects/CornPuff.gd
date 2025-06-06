@@ -4,6 +4,7 @@ extends Area2D
 
 func collect_effect() -> void:
 	# *starts twearking HARD
+	# ;-;
 	pass
 
 func _ready():
