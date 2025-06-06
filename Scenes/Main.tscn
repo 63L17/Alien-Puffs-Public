@@ -458,6 +458,9 @@ offset_bottom = -239.0
 text = "Enemy will patrol between the blue boxes?? and maybe shoot idk"
 metadata/_edit_use_anchors_ = true
 
+[node name="Enemy3" parent="." instance=ExtResource("24_elmc3")]
+position = Vector2(-485, 29)
+
 [node name="Enemy2" parent="." instance=ExtResource("24_elmc3")]
 position = Vector2(9497, -354)
 
