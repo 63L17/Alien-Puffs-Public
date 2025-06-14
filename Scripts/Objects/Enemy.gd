@@ -1,24 +1,24 @@
 extends Area2D
 
-const SPEED = 100.0
-const START = Vector2(0, 0)
-const END = Vector2(200, 0)
+# FUCK
+@export var SPEED := 100.0
+@export var END := Vector2(0, 0) 
 
-var direction = 1
+var start_position := Vector2.ZERO
+var direction := 1
 
 func _ready():
+	start_position = global_position
 	body_entered.connect(_on_body_entered)
-	position = START
 
 func _process(delta):
-	position.x += direction * SPEED * delta
-	
-	if direction == 1 and position.x >= END.x:
-		direction = -1
-	elif direction == -1 and position.x <= START.x:
-		direction = 1
-		
+	var end_position = start_position + END
+	var target = end_position if direction == 1 else start_position
+	position = position.move_toward(target, SPEED * delta)
+	if position.distance_to(target) <= SPEED * delta:
+		position = target
+		direction *= -1
+
 func _on_body_entered(body):
-	print('body')
 	if body.name == "Player":
-		body.position = Vector2(-358, 112)  
+		body.position = Vector2(-358, 112)
