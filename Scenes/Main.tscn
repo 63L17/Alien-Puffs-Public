@@ -310,8 +310,9 @@ text = "Enemy will patrol between the blue boxes?? and maybe shoot idk"
 metadata/_edit_use_anchors_ = true
 
 [node name="Enemy" parent="." instance=ExtResource("25_oldw5")]
-position = Vector2(9373, -800)
-END = Vector2(-200, 0)
+position = Vector2(9202, -897)
+SPEED = 1000.0
+END = Vector2(-10000, 0)
 
 [editable path="Puffs/DoubleJumpPuff"]
 [editable path="Puffs/SlimePuff"]
