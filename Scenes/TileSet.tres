@@ -1,0 +1,67 @@
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://yqbl4k24ule4"]
+
+[ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="1_ld2mv"]
+[ext_resource type="Texture2D" uid="uid://b36yyrroxghvm" path="res://Assets/maptiles/tile_main.png" id="2_6bsqr"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_yyowe"]
+scenes/1/scene = ExtResource("1_ld2mv")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xcoss"]
+texture = ExtResource("2_6bsqr")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/0/custom_data_2 = true
+0:0/0/custom_data_3 = 862.0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0/custom_data_2 = true
+1:0/0/custom_data_3 = 100.0
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0/custom_data_2 = true
+2:0/0/custom_data_3 = 30.0
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0/custom_data_2 = true
+3:0/0/custom_data_3 = 1.0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0/custom_data_2 = true
+0:1/0/custom_data_3 = 6.0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0/custom_data_2 = true
+1:1/0/custom_data_3 = 1.0
+2:1/0 = 0
+2:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0/custom_data_1 = "slime"
+3:1/0 = 0
+3:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0/custom_data_1 = "slime"
+0:2/0 = 0
+1:2/0 = 0
+1:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:2/0/custom_data_1 = "tar"
+1:2/0/custom_data_2 = true
+2:2/0 = 0
+2:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:2/0/custom_data_1 = "slime"
+3:2/0 = 0
+3:2/0/custom_data_1 = "ladder"
+
+[resource]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 8
+physics_layer_1/collision_mask = 2
+custom_data_layer_0/name = "damp"
+custom_data_layer_0/type = 3
+custom_data_layer_1/name = "tile_type"
+custom_data_layer_1/type = 4
+custom_data_layer_2/name = "is_shadowed"
+custom_data_layer_2/type = 1
+custom_data_layer_3/name = "random_weight"
+custom_data_layer_3/type = 3
+sources/1 = SubResource("TileSetScenesCollectionSource_yyowe")
+sources/2 = SubResource("TileSetAtlasSource_xcoss")
