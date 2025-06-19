@@ -1,7 +1,14 @@
-[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://yqbl4k24ule4"]
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://yqbl4k24ule4"]
 
+[ext_resource type="Texture2D" uid="uid://c21cxfllcsayn" path="res://Assets/maptiles/ladder.png" id="1_adjef"]
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="1_ld2mv"]
 [ext_resource type="Texture2D" uid="uid://cwxa7u6id0e3k" path="res://Assets/maptiles/tile_main.png" id="2_6bsqr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r5l8c"]
+texture = ExtResource("1_adjef")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_4 = true
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_yyowe"]
 scenes/1/scene = ExtResource("1_ld2mv")
@@ -47,8 +54,6 @@ texture_region_size = Vector2i(64, 64)
 2:2/0 = 0
 2:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 2:2/0/custom_data_1 = "slime"
-3:2/0 = 0
-3:2/0/custom_data_4 = true
 
 [resource]
 tile_size = Vector2i(64, 64)
@@ -67,3 +72,4 @@ custom_data_layer_4/name = "is_ladder"
 custom_data_layer_4/type = 1
 sources/1 = SubResource("TileSetScenesCollectionSource_yyowe")
 sources/2 = SubResource("TileSetAtlasSource_xcoss")
+sources/0 = SubResource("TileSetAtlasSource_r5l8c")
