@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=28 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="1_2di17"]
 [ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_5vrhx"]
@@ -6,9 +6,10 @@
 [ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_iumlj"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_qey5q"]
 [ext_resource type="TileSet" uid="uid://yqbl4k24ule4" path="res://Scenes/TileSet.tres" id="3_1uxkh"]
+[ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="4_pqymd"]
 [ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_po7tk"]
 [ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="7_664my"]
-[ext_resource type="Texture2D" uid="uid://ren3e1ibub0q" path="res://Assets/maptiles/tile_deco_back.png" id="7_h4s6b"]
+[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_h4s6b"]
 [ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="7_oa07g"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="7_skkwh"]
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="9_a5ww1"]
@@ -21,7 +22,7 @@
 [ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="14_hkr1o"]
 [ext_resource type="Script" path="res://Scripts/Debug/jump_counte.gd" id="18_lmo6m"]
 [ext_resource type="Script" path="res://Scenes/coyote_timer.gd" id="22_alvoo"]
-[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/Enemy.tscn" id="25_oldw5"]
+[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/enemy.tscn" id="25_oldw5"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rck3r"]
 scenes/1/scene = ExtResource("1_5vrhx")
@@ -55,7 +56,7 @@ script = ExtResource("2_iumlj")
 [node name="FrontFunctionalLayer" type="TileMapLayer" parent="Level00"]
 tile_map_data = PackedByteArray("AAAoAAEAAgADAAIAAAAoAAIAAgADAAIAAAAoAAMAAgADAAIAAAA0AAIAAgADAAIAAAA0AAMAAgADAAIAAAA0AAQAAgADAAIAAAAsAAkAAgADAAIAAAAsAAoAAgADAAIAAAAsAAsAAgADAAIAAAA=")
 tile_set = ExtResource("3_1uxkh")
-script = ExtResource("5_po7tk")
+script = ExtResource("4_pqymd")
 
 [node name="GroundFunctionalLayer" type="TileMapLayer" parent="Level00"]
 texture_filter = 1
@@ -119,13 +120,13 @@ debug = NodePath("../../Camera2D/Debug/debug_slimeability")
 [node name="Texture" parent="Puffs/SlimePuff" index="0"]
 texture = ExtResource("7_oa07g")
 
-[node name="Player" parent="." node_paths=PackedStringArray("tilemap") groups=["Player"] instance=ExtResource("1_7120h")]
+[node name="Player" parent="." node_paths=PackedStringArray("tilemaps") groups=["Player"] instance=ExtResource("1_7120h")]
 z_index = -1
 position = Vector2(8871, -874)
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289
 script = ExtResource("2_qey5q")
-tilemap = NodePath("../Level00/GroundFunctionalLayer")
+tilemaps = [NodePath("../Level00/GroundFunctionalLayer"), NodePath("../Level00/FrontFunctionalLayer")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(1.3, 1.3)

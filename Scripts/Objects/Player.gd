@@ -8,8 +8,7 @@ const ACCELERATION = 1700.0
 const DECELERATION = 600.0
 
 
-# 假设 tilemap 是你场景中的 TileMap 节点
-@export var tilemap : TileMapLayer
+@export var tilemaps: Array[TileMapLayer] = []
 @onready var coyote_timer = $CoyoteTimer
 @onready var sprite = $Sprite2D
 
@@ -25,7 +24,7 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	var current_damp = tilemap.get_tile_custom_float_value(tilemap.local_to_map(position), "damp")
+	var current_damp = tilemaps[0].get_tile_custom_float_value(tilemaps[0].local_to_map(position), "damp")
 	#HELP ME!!! 
 	#TODO: double jump doesnt work off ladders, smh not too big ofand issue
 	#TODO: make the ladder toranslpart trans parent so it can go in the slime
@@ -89,7 +88,7 @@ func ladder_process() -> void:
 	
 func _process(_delta: float) -> void:
 	# detect tiles
-	var ground_type = tilemap.get_tile_custom_string_value(tilemap.local_to_map(position), "tile_type")
+	var ground_type = tilemaps[0].get_tile_custom_string_value(tilemaps[0].local_to_map(position), "tile_type")
 	on_ladder = false #dayo
 	match ground_type:
 		"slime":
@@ -98,10 +97,14 @@ func _process(_delta: float) -> void:
 		"tar":
 			position = Vector2(-358, 112) #kills you immediately 
 			#TODO: add actual death function that resets ur score and stuff lol
-		"ladder":
-			on_ladder = true #dayo
 		_:
 			pass 
+			
+	for tilemap in tilemaps:
+		var tile_pos = tilemap.local_to_map(position)
+		if tilemap.get_cell_tile_data(tile_pos) != null:
+			on_ladder = on_ladder or tilemap.get_tile_custom_bool_value(tile_pos, "is_ladder")
+
 	
 func update_sprite():
 	if ability_slime:
