@@ -11,6 +11,7 @@ const DECELERATION = 600.0
 @export var tilemaps: Array[TileMapLayer] = []
 @onready var coyote_timer = $CoyoteTimer
 @onready var sprite = $Sprite2D
+@onready var slime_overlay = get_node("/root/Main/Camera2D/SlimeOverlay")
 
 var ability_slime = false
 var ability_doublejump:int = 0
@@ -90,6 +91,12 @@ func _process(_delta: float) -> void:
 	# detect tiles
 	var ground_type = tilemaps[0].get_tile_custom_string_value(tilemaps[0].local_to_map(position), "tile_type")
 	on_ladder = false #dayo
+	match ground_type:
+		"slime":
+			slime_overlay.show()
+		_:
+			slime_overlay.hide()
+			
 	match ground_type:
 		"slime":
 			if(!ability_slime): #(health -1 or something) send player back to start

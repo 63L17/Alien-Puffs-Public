@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="4_cvu8e"]
 [ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_tlr1x"]
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="6_nm8vk"]
-[ext_resource type="Texture2D" uid="uid://ren3e1ibub0q" path="res://Assets/maptiles/tile_deco_back.png" id="7_ssepn"]
+[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_ssepn"]
 [ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="8_33mvc"]
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="9_7elpf"]
 [ext_resource type="Texture2D" uid="uid://m18w6byso2qk" path="res://Assets/Sprites/puff_djump.png" id="10_3k1tg"]
@@ -17,13 +17,13 @@
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="15_rqoha"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="16_4ngvm"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="17_wqqt1"]
-[ext_resource type="Texture2D" uid="uid://btghq2s75luw1" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="18_8vmpr"]
+[ext_resource type="Texture2D" uid="uid://0yhpdjqqjbpw" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="18_8vmpr"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="18_cy6u3"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="19_841hs"]
 [ext_resource type="Script" path="res://Scripts/Debug/coins_count.gd" id="20_kuff8"]
 [ext_resource type="Script" path="res://Scripts/Debug/jump_counte.gd" id="21_h4jlu"]
 [ext_resource type="Script" path="res://Scenes/coyote_timer.gd" id="22_rf0qm"]
-[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/Enemy.tscn" id="23_hc7of"]
+[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/enemy.tscn" id="23_hc7of"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rck3r"]
 scenes/1/scene = ExtResource("1_748iq")
@@ -157,6 +157,7 @@ script = ExtResource("15_rqoha")
 target = NodePath("../Player")
 
 [node name="SlimeOverlay" type="PointLight2D" parent="Camera2D"]
+visible = false
 position = Vector2(-5, 4.00001)
 scale = Vector2(2.56111, 1.46667)
 color = Color(0.307214, 0.591654, 5.77569e-07, 1)
