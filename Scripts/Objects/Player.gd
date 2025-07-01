@@ -20,9 +20,11 @@ var ground_type
 var on_ladder
 
 var jump_counter:int = 0
+var tween : Tween # for slime overlay	
 
 func _ready() -> void:
-	pass
+	slime_overlay.energy = 0.0 # slime start invisible
+	tween = create_tween()
 
 func _physics_process(delta: float) -> void:
 	var current_damp = tilemaps[0].get_tile_custom_float_value(tilemaps[0].local_to_map(position), "damp")
@@ -91,11 +93,17 @@ func _process(_delta: float) -> void:
 	# detect tiles
 	var ground_type = tilemaps[0].get_tile_custom_string_value(tilemaps[0].local_to_map(position), "tile_type")
 	on_ladder = false #dayo
+	
+	tween.kill()
+
 	match ground_type:
+		# yeah prewtty easy. idk how tween works lol
 		"slime":
-			slime_overlay.show()
+			tween = create_tween()
+			tween.tween_property(slime_overlay, "energy", 1.0, 0.5) # fadein
 		_:
-			slime_overlay.hide()
+			tween = create_tween()
+			tween.tween_property(slime_overlay, "energy", 0.0, 0.5) # Fade out!
 			
 	match ground_type:
 		"slime":

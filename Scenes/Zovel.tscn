@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="1_f0lq5"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="2_e27j3"]
-[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/enemy.tscn" id="3_cengd"]
+[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/Enemy.tscn" id="3_cengd"]
 [ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="4_q80aa"]
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="5_uicvu"]
 [ext_resource type="Texture2D" uid="uid://m18w6byso2qk" path="res://Assets/Sprites/puff_djump.png" id="6_60e2p"]
@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="12_8jhd2"]
 [ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="13_y80t6"]
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="14_4y555"]
-[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="15_1lu22"]
+[ext_resource type="Texture2D" uid="uid://ren3e1ibub0q" path="res://Assets/maptiles/tile_deco_back.png" id="15_1lu22"]
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="16_q215r"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="17_sdtm2"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="18_xdgmt"]
