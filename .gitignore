@@ -17,3 +17,7 @@ mono_crash.*.json
 Assets/maptiles/.DS_Store
 Assets/.DS_Store
 .DS_Store
+*.exe
+Alien Puffs.dmg
+Alien Puffs.pck
+/Alien Puffs.app/Contents/MacOS
