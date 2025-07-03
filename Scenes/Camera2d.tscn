@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://cjttvxgi41q30"]
 
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="1_1m7ue"]
-[ext_resource type="Texture2D" uid="uid://btghq2s75luw1" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="2_umn6y"]
+[ext_resource type="Texture2D" uid="uid://0yhpdjqqjbpw" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="2_umn6y"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="3_a2gt0"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="4_s0f3l"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="5_ab8jn"]
@@ -96,44 +96,3 @@ offset_right = -164.0
 offset_bottom = -116.0
 text = "coyote(i hate u so much)"
 script = ExtResource("9_mc827")
-
-[node name="Ben\'s notes" type="Node" parent="Debug"]
-
-[node name="rats" type="TextEdit" parent="Debug/Ben\'s notes"]
-offset_left = 1737.0
-offset_top = 175.0
-offset_right = 1998.0
-offset_bottom = 263.0
-text = "Rat slime curscene here"
-metadata/_edit_use_anchors_ = true
-
-[node name="drip" type="TextEdit" parent="Debug/Ben\'s notes"]
-offset_left = 5306.0
-offset_top = 73.0
-offset_right = 5569.0
-offset_bottom = 128.0
-text = "This will be dripping slime"
-metadata/_edit_use_anchors_ = true
-
-[node name="gun" type="TextEdit" parent="Debug/Ben\'s notes"]
-offset_left = 1057.0
-offset_top = -714.0
-offset_right = 1293.0
-offset_bottom = -642.0
-text = "gun that lets u kill enemies"
-metadata/_edit_use_anchors_ = true
-
-[node name="enemy" type="TextEdit" parent="Debug/Ben\'s notes"]
-offset_left = 9593.0
-offset_top = -299.0
-offset_right = 10095.0
-offset_bottom = -239.0
-text = "Enemy will patrol between the blue boxes?? and maybe shoot idk"
-metadata/_edit_use_anchors_ = true
-
-[node name="End" type="TextEdit" parent="Debug/Ben\'s notes"]
-offset_left = 8704.0
-offset_top = -1325.0
-offset_right = 8826.0
-offset_bottom = -1278.0
-text = "End of level 1"
