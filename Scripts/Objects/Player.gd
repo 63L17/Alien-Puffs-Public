@@ -103,7 +103,7 @@ func _process(_delta: float) -> void:
 			tween.tween_property(slime_overlay, "energy", 1.0, 0.5) # fadein
 		_:
 			tween = create_tween()
-			tween.tween_property(slime_overlay, "energy", 0.0, 0.5) # Fade out!
+			tween.tween_property(slime_overlay, "energy", 0.0, 2) # Fade out!
 			
 	match ground_type:
 		"slime":

@@ -77,7 +77,7 @@ text = "Coins:"
 script = ExtResource("7_1ta44")
 metadata/_edit_use_anchors_ = true
 
-[node name="jump_counte" type="TextEdit" parent="Debug" node_paths=PackedStringArray("player")]
+[node name="jump_counte" type="TextEdit" parent="Debug"]
 visible = false
 layout_mode = 0
 offset_left = -286.0
@@ -86,9 +86,8 @@ offset_right = -165.0
 offset_bottom = -159.0
 text = "fdsafadsf"
 script = ExtResource("8_d345c")
-player = NodePath("")
 
-[node name="coyote timer" type="TextEdit" parent="Debug" node_paths=PackedStringArray("player")]
+[node name="coyote timer" type="TextEdit" parent="Debug"]
 visible = false
 layout_mode = 0
 offset_left = -285.0
@@ -97,7 +96,6 @@ offset_right = -164.0
 offset_bottom = -116.0
 text = "coyote(i hate u so much)"
 script = ExtResource("9_mc827")
-player = NodePath("")
 
 [node name="Ben\'s notes" type="Node" parent="Debug"]
 

@@ -5,7 +5,10 @@ extends "res://Scripts/Objects/CornPuff.gd"
 func collect_effect() -> void:
 	player.ability_slime = true
 	player.update_sprite()
-	debug.set_pressed_no_signal(true)
+	if debug != null: # sometimes causes crash, so added conditional :3
+		debug.set_pressed_no_signal(true) 
+	else:
+		print("Code: 'debug.set_pressed_no_signal(true)' run on null value")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
