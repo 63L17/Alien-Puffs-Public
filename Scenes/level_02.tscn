@@ -78,7 +78,7 @@ tile_set = SubResource("TileSet_woh2o")
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("9_xyaw5")]
 z_index = -1
-position = Vector2(-276, 106)
+position = Vector2(-152, 109)
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289
 script = ExtResource("10_sslur")

@@ -8,7 +8,10 @@ const ACCELERATION = 1700.0
 const DECELERATION = 600.0
 
 
-@onready var tilemaps = [get_node("/root/Main/Level/FrontFunctionalLayer"), get_node("/root/Main/Level/GroundFunctionalLayer")]
+@onready var tilemaps: Array[TileMapLayer] = [
+	get_node("/root/Main/Level/GroundFunctionalLayer"),
+	get_node("/root/Main/Level/FrontFunctionalLayer")
+]
 @onready var coyote_timer = $CoyoteTimer
 @onready var sprite = $Sprite2D
 @onready var slime_overlay = get_node("/root/Main/Camera2D/SlimeOverlay")
@@ -99,11 +102,13 @@ func _process(_delta: float) -> void:
 	match ground_type:
 		# yeah prewtty easy. idk how tween works lol
 		"slime":
-			tween = create_tween()
-			tween.tween_property(slime_overlay, "energy", 1.0, 0.5) # fadein
+			if(slime_overlay.get_energy() < 1.0):
+				tween = create_tween()
+				tween.tween_property(slime_overlay, "energy", 1.0, 0.5) # fadein
 		_:
-			tween = create_tween()
-			tween.tween_property(slime_overlay, "energy", 0.0, 2) # Fade out!
+			if(slime_overlay.get_energy() > 0):
+				tween = create_tween()
+				tween.tween_property(slime_overlay, "energy", 0.0, 2) # Fade out!
 			
 	match ground_type:
 		"slime":
