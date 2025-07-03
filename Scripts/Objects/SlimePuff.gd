@@ -1,6 +1,6 @@
 extends "res://Scripts/Objects/CornPuff.gd"
 
-@export var debug: CheckButton
+@onready var debug = get_node("/root/Main/Camera2D/Debug/debug_slimeability")
 
 func collect_effect() -> void:
 	player.ability_slime = true

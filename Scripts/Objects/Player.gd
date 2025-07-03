@@ -8,7 +8,7 @@ const ACCELERATION = 1700.0
 const DECELERATION = 600.0
 
 
-@export var tilemaps: Array[TileMapLayer] = []
+@onready var tilemaps = [get_node("/root/Main/Level/FrontFunctionalLayer"), get_node("/root/Main/Level/GroundFunctionalLayer")]
 @onready var coyote_timer = $CoyoteTimer
 @onready var sprite = $Sprite2D
 @onready var slime_overlay = get_node("/root/Main/Camera2D/SlimeOverlay")
