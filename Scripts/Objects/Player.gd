@@ -9,9 +9,6 @@ const DECELERATION = 600.0
 
 
 @export var tilemaps: Array[TileMapLayer] = []
-#@onready var frontfunclayer = get_node("/root/Main/Level01/FrontFunctionalLayer")
-#@onready var groundfunclayer = get_node("/root/Main/Level01/GroundFunctionalLayer")
-#@onready var tilemaps: Array[TileMapLayer] = [frontfunclayer, groundfunclayer]
 @onready var coyote_timer = $CoyoteTimer
 @onready var sprite = $Sprite2D
 @onready var slime_overlay = get_node("/root/Main/Camera2D/SlimeOverlay")
