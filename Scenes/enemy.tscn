@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://0k30e2cq7nfc"]
+[gd_scene load_steps=5 format=3 uid="uid://0k30e2cq7nfc"]
 
 [ext_resource type="Script" path="res://Scripts/Objects/Enemy.gd" id="1_nl0h6"]
+[ext_resource type="Texture2D" uid="uid://4c7f1ji1yrpn" path="res://Assets/Others/cross.png" id="2_pah21"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_htn10"]
 
@@ -20,3 +21,7 @@ texture = SubResource("PlaceholderTexture2D_htn10")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 1
 shape = SubResource("RectangleShape2D_mkyi6")
+
+[node name="End" type="Sprite2D" parent="."]
+position = Vector2(0, 33)
+texture = ExtResource("2_pah21")

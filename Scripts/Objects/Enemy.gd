@@ -7,26 +7,28 @@ extends Area2D
 # IMPORTANT: MAKE SURE TO DESELECT THE BOX ON THE LEFT
 # BEFORE RUNNING THE CODE OR IT WONT UPDATE 
 
-
 @export var SPEED := 100.0
-@export var END := Vector2(0, 0) 
+@onready var end = $End
 
 var start_position := Vector2.ZERO
 var direction := 1
+var END: Vector2 = Vector2.ZERO
 
 func _ready():
-	start_position = self.global_position
+	end.set_visible(false)
+	start_position = get_position()
+	print(start_position)
+	END = end.get_position() + start_position
+	print(END)
 	body_entered.connect(_on_body_entered)
 
 func _process(delta):
-	var end_position = start_position + END
-	var target = end_position if direction == 1 else start_position
-	target += Vector2(-450, -300)  # I dont know why its off by this much so I added this to account for it LOL¬!!!
+	var target = END if direction == 1 else start_position
 	position = position.move_toward(target, SPEED * delta)
-	if position.distance_to(target) <= 10:
+
+	if position.distance_to(target) <= 1:
 		position = target
 		direction *= -1
-
 
 func _on_body_entered(body):
 	if body.name == "Player":
