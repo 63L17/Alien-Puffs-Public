@@ -141,6 +141,7 @@ func is_on_floor_or_ladder() -> bool:
 
 func death() -> void:
 	# TODO: subtract corn puffs, reset power
+	# TODO: let enemy.gd also use death()  (put death function in gamemanager?)
 	sfx_death.play()
 	position = RESPAWN_POSITION
 	
