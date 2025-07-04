@@ -12,6 +12,7 @@ size = Vector2(31, 20)
 collision_layer = 16
 collision_mask = 11
 script = ExtResource("1_nl0h6")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 9.53674e-07)

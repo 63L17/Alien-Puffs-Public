@@ -1,0 +1,89 @@
+[gd_scene load_steps=2 format=3 uid="uid://cplqkbrxvqcaw"]
+
+[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/Enemy.tscn" id="1_ygn4e"]
+
+[node name="Enemies" type="Node2D"]
+
+[node name="Enemy5" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(150, -19)
+SPEED = 200.0
+
+[node name="End" parent="Enemy5" index="2"]
+position = Vector2(235, -140)
+
+[node name="Enemy2" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(121, -53)
+SPEED = 200.0
+
+[node name="End" parent="Enemy2" index="2"]
+position = Vector2(164, -157)
+
+[node name="Enemy4" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(-13, -74)
+
+[node name="End" parent="Enemy4" index="2"]
+position = Vector2(-108, -125)
+
+[node name="Enemy3" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(57, -101)
+
+[node name="End" parent="Enemy3" index="2"]
+position = Vector2(24, -177)
+
+[node name="Enemy" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(-81, -22)
+
+[node name="End" parent="Enemy" index="2"]
+position = Vector2(-173, -83)
+
+[node name="Enemy6" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(-103, 13)
+SPEED = 200.0
+
+[node name="End" parent="Enemy6" index="2"]
+position = Vector2(-208, -84)
+
+[node name="Enemy7" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(14, -98)
+SPEED = 200.0
+
+[node name="End" parent="Enemy7" index="2"]
+position = Vector2(-37, -168)
+
+[node name="Enemy8" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(-115, 45)
+
+[node name="End" parent="Enemy8" index="2"]
+position = Vector2(-223, -49)
+
+[node name="Enemy9" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(175, 18)
+
+[node name="End" parent="Enemy9" index="2"]
+position = Vector2(278, -93)
+
+[node name="Enemy10" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(91, -86)
+SPEED = 200.0
+
+[node name="End" parent="Enemy10" index="2"]
+position = Vector2(100, -183)
+
+[node name="Enemy11" parent="." instance=ExtResource("1_ygn4e")]
+position = Vector2(-46, -50)
+SPEED = 200.0
+
+[node name="End" parent="Enemy11" index="2"]
+position = Vector2(-4, -192)
+
+[editable path="Enemy5"]
+[editable path="Enemy2"]
+[editable path="Enemy4"]
+[editable path="Enemy3"]
+[editable path="Enemy"]
+[editable path="Enemy6"]
+[editable path="Enemy7"]
+[editable path="Enemy8"]
+[editable path="Enemy9"]
+[editable path="Enemy10"]
+[editable path="Enemy11"]

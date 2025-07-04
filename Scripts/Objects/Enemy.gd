@@ -32,4 +32,4 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body.name == "Player":
-		body.position = Vector2(-358, 112)
+		body.death()
