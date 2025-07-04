@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
 const ACCELERATION = 1700.0
 const DECELERATION = 600.0
+const RESPAWN_POSITION = Vector2(-358, 112)
 
 
 @onready var tilemaps: Array[TileMapLayer] = [
@@ -21,6 +22,9 @@ var ability_doublejump:int = 0
 var ability_fly:int = 0
 var ground_type
 var on_ladder
+
+@onready var sfx_jump: AudioStreamPlayer2D = $Audio/sfxJump
+@onready var sfx_death: AudioStreamPlayer2D = $Audio/sfxDeath
 
 var jump_counter:int = 0
 var tween : Tween # for slime overlay	
@@ -64,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and jump_counter < ability_doublejump + ability_fly * 999 + 1:
 		velocity.y = JUMP_VELOCITY
 		jump_counter += 1
+		sfx_jump.play()
 		
 
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -113,10 +118,9 @@ func _process(_delta: float) -> void:
 	match ground_type:
 		"slime":
 			if(!ability_slime): #(health -1 or something) send player back to start
-				position = Vector2(-358, 112)
+				death()
 		"tar":
-			position = Vector2(-358, 112) #kills you immediately 
-			#TODO: add actual death function that resets ur score and stuff lol
+			death()
 		_:
 			pass 
 			
@@ -134,6 +138,11 @@ func update_sprite():
 	
 func is_on_floor_or_ladder() -> bool: 
 	return is_on_floor() or on_ladder
+
+func death() -> void:
+	# TODO: subtract corn puffs, reset power
+	sfx_death.play()
+	position = RESPAWN_POSITION
 	
 	#isonfloorcoyote
 	

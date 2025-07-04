@@ -48,13 +48,12 @@ sources/0 = SubResource("TileSetAtlasSource_jhhjo")
 position = Vector2(450, 298)
 metadata/_edit_horizontal_guides_ = [638.0]
 
-[node name="Player" parent="." node_paths=PackedStringArray("tilemaps") groups=["Player"] instance=ExtResource("1_f0lq5")]
+[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_f0lq5")]
 z_index = -1
 position = Vector2(-276, 106)
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289
 script = ExtResource("2_e27j3")
-tilemaps = [NodePath("../Level01/GroundFunctionalLayer"), NodePath("../Level01/FrontFunctionalLayer")]
 
 [node name="Enemies" type="Node2D" parent="."]
 visible = false
@@ -90,11 +89,10 @@ rotation = -2.98277
 scale = Vector2(5, 5)
 skew = -0.268781
 
-[node name="DoubleJumpPuff" parent="Puffs" node_paths=PackedStringArray("debug") instance=ExtResource("4_q80aa")]
+[node name="DoubleJumpPuff" parent="Puffs" instance=ExtResource("4_q80aa")]
 visible = false
 position = Vector2(-197, 719)
 script = ExtResource("5_uicvu")
-debug = NodePath("../../Camera2D/Debug/debug_doublejumpability")
 
 [node name="Texture" parent="Puffs/DoubleJumpPuff" index="0"]
 z_index = -1
@@ -103,11 +101,10 @@ texture = ExtResource("6_60e2p")
 [node name="CollisionShape2D" parent="Puffs/DoubleJumpPuff" index="1"]
 z_index = -1
 
-[node name="SlimePuff" parent="Puffs" node_paths=PackedStringArray("debug") instance=ExtResource("4_q80aa")]
+[node name="SlimePuff" parent="Puffs" instance=ExtResource("4_q80aa")]
 visible = false
 position = Vector2(7164, -629)
 script = ExtResource("7_0lm46")
-debug = NodePath("../../Camera2D/Debug/debug_slimeability")
 
 [node name="Texture" parent="Puffs/SlimePuff" index="0"]
 texture = ExtResource("8_e6o6v")
