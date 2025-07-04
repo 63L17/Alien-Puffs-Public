@@ -1,32 +1,32 @@
-[gd_scene load_steps=22 format=3 uid="uid://dyuep06mfiva"]
+[gd_scene load_steps=22 format=3 uid="uid://ckol4g56xl1jk"]
 
-[ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_u7o7r"]
-[ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_amrlg"]
-[ext_resource type="TileSet" uid="uid://yqbl4k24ule4" path="res://Scenes/TileSet.tres" id="3_e2eme"]
-[ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="4_8ro7y"]
-[ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_kw303"]
-[ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="6_4ap7s"]
-[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_2agt7"]
-[ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="8_3wt60"]
-[ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="9_ksavk"]
-[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/Enemy.tscn" id="10_v0s37"]
-[ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="11_fixwl"]
-[ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="12_x0gpt"]
-[ext_resource type="Texture2D" uid="uid://m18w6byso2qk" path="res://Assets/Sprites/puff_djump.png" id="13_sdjm8"]
-[ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="14_co53n"]
-[ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="15_67scq"]
-[ext_resource type="PackedScene" uid="uid://cjttvxgi41q30" path="res://Scenes/Camera2d.tscn" id="16_4qimr"]
-[ext_resource type="Script" path="res://Scripts/Debug/ben_notes.gd" id="17_2dpt1"]
+[ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_ccp8y"]
+[ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_rh57e"]
+[ext_resource type="TileSet" uid="uid://yqbl4k24ule4" path="res://Scenes/TileSet.tres" id="3_o60yp"]
+[ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="4_8ecgf"]
+[ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_r5n54"]
+[ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="6_ost2l"]
+[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_m08xt"]
+[ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="8_lmofj"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="9_wb08n"]
+[ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/Enemy.tscn" id="10_tlafj"]
+[ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="11_egvfv"]
+[ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="12_6uo4q"]
+[ext_resource type="Texture2D" uid="uid://m18w6byso2qk" path="res://Assets/Sprites/puff_djump.png" id="13_gqbgp"]
+[ext_resource type="Script" path="res://Scripts/Objects/SlimePuff.gd" id="14_oncay"]
+[ext_resource type="Texture2D" uid="uid://dh4xou0uonx5p" path="res://Assets/Sprites/puffs_slime.png" id="15_cil3p"]
+[ext_resource type="PackedScene" uid="uid://cjttvxgi41q30" path="res://Scenes/Camera2d.tscn" id="16_ueqnt"]
+[ext_resource type="Script" path="res://Scripts/Debug/ben_notes.gd" id="17_oli1b"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rck3r"]
-scenes/1/scene = ExtResource("1_u7o7r")
+scenes/1/scene = ExtResource("1_ccp8y")
 
 [sub_resource type="TileSet" id="TileSet_f0qg4"]
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetScenesCollectionSource_rck3r")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jhhjo"]
-texture = ExtResource("7_2agt7")
+texture = ExtResource("7_m08xt")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:1/0 = 0
@@ -40,101 +40,115 @@ sources/0 = SubResource("TileSetAtlasSource_jhhjo")
 
 [node name="Main" type="Node2D"]
 metadata/_edit_horizontal_guides_ = [638.0]
+metadata/_edit_lock_ = true
 
 [node name="Level" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="FrontDecorativeLayer" type="TileMapLayer" parent="Level"]
 tile_set = SubResource("TileSet_f0qg4")
-script = ExtResource("2_amrlg")
+script = ExtResource("2_rh57e")
+metadata/_edit_lock_ = true
 
 [node name="FrontFunctionalLayer" type="TileMapLayer" parent="Level"]
 z_index = -1
-tile_set = ExtResource("3_e2eme")
-script = ExtResource("4_8ro7y")
+tile_set = ExtResource("3_o60yp")
+script = ExtResource("4_8ecgf")
+metadata/_edit_lock_ = true
 
 [node name="GroundFunctionalLayer" type="TileMapLayer" parent="Level"]
 texture_filter = 1
-tile_set = ExtResource("3_e2eme")
-script = ExtResource("5_kw303")
+tile_set = ExtResource("3_o60yp")
+script = ExtResource("5_r5n54")
+metadata/_edit_lock_ = true
 
 [node name="MovingRange" type="Node2D" parent="Level"]
 visible = false
 z_index = 3
 position = Vector2(-1127, 93)
+metadata/_edit_group_ = true
 
 [node name="MovingRange" type="Sprite2D" parent="Level/MovingRange"]
 z_index = 1
 position = Vector2(130, -38)
-texture = ExtResource("6_4ap7s")
+texture = ExtResource("6_ost2l")
 
 [node name="MovingRange2" type="Sprite2D" parent="Level/MovingRange"]
 position = Vector2(-125, -38)
-texture = ExtResource("6_4ap7s")
+texture = ExtResource("6_ost2l")
 flip_h = true
 
 [node name="BackDecorativeLayer1" type="TileMapLayer" parent="Level"]
 tile_set = SubResource("TileSet_woh2o")
+metadata/_edit_lock_ = true
 
 [node name="BackDecorativeLayer2" type="TileMapLayer" parent="Level"]
 z_index = -5
 tile_set = SubResource("TileSet_woh2o")
+metadata/_edit_lock_ = true
 
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("8_3wt60")]
+[node name="Player" parent="." groups=["Player"] instance=ExtResource("8_lmofj")]
 z_index = -1
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289
-script = ExtResource("9_ksavk")
+script = ExtResource("9_wb08n")
 
 [node name="Enemies" type="Node2D" parent="."]
+visible = false
+metadata/_edit_lock_ = true
 
-[node name="Enemy2" parent="Enemies" instance=ExtResource("10_v0s37")]
+[node name="Enemy2" parent="Enemies" instance=ExtResource("10_tlafj")]
 SPEED = 200.0
 
 [node name="End" parent="Enemies/Enemy2" index="2"]
 position = Vector2(-3, 321)
 
-[node name="Enemy4" parent="Enemies" instance=ExtResource("10_v0s37")]
+[node name="Enemy4" parent="Enemies" instance=ExtResource("10_tlafj")]
 
-[node name="Enemy3" parent="Enemies" instance=ExtResource("10_v0s37")]
+[node name="Enemy3" parent="Enemies" instance=ExtResource("10_tlafj")]
 
-[node name="Enemy" parent="Enemies" instance=ExtResource("10_v0s37")]
+[node name="Enemy" parent="Enemies" instance=ExtResource("10_tlafj")]
 
 [node name="End" parent="Enemies/Enemy" index="2"]
 position = Vector2(-385, 5)
 
 [node name="Puffs" type="Node2D" parent="."]
+visible = false
+metadata/_edit_lock_ = true
 
-[node name="CornPuff" parent="Puffs" instance=ExtResource("11_fixwl")]
+[node name="CornPuff" parent="Puffs" instance=ExtResource("11_egvfv")]
 visible = false
 
-[node name="EasterEggPuff" parent="Puffs" instance=ExtResource("11_fixwl")]
+[node name="EasterEggPuff" parent="Puffs" instance=ExtResource("11_egvfv")]
 visible = false
 position = Vector2(6946, 719)
 rotation = -2.98277
 scale = Vector2(5, 5)
 skew = -0.268781
 
-[node name="DoubleJumpPuff" parent="Puffs" instance=ExtResource("11_fixwl")]
-script = ExtResource("12_x0gpt")
+[node name="DoubleJumpPuff" parent="Puffs" instance=ExtResource("11_egvfv")]
+script = ExtResource("12_6uo4q")
 
 [node name="Texture" parent="Puffs/DoubleJumpPuff" index="0"]
 z_index = -1
-texture = ExtResource("13_sdjm8")
+texture = ExtResource("13_gqbgp")
 
 [node name="CollisionShape2D" parent="Puffs/DoubleJumpPuff" index="1"]
 z_index = -1
 
-[node name="SlimePuff" parent="Puffs" instance=ExtResource("11_fixwl")]
-script = ExtResource("14_co53n")
+[node name="SlimePuff" parent="Puffs" instance=ExtResource("11_egvfv")]
+script = ExtResource("14_oncay")
 
 [node name="Texture" parent="Puffs/SlimePuff" index="0"]
-texture = ExtResource("15_67scq")
+texture = ExtResource("15_cil3p")
 
-[node name="Camera2D" parent="." instance=ExtResource("16_4qimr")]
+[node name="Camera2D" parent="." instance=ExtResource("16_ueqnt")]
+metadata/_edit_lock_ = true
 
 [node name="Ben\'s notes" type="Node2D" parent="Camera2D"]
 visible = false
-script = ExtResource("17_2dpt1")
+script = ExtResource("17_oli1b")
+metadata/_edit_lock_ = true
 
 [node name="rats" type="TextEdit" parent="Camera2D/Ben\'s notes"]
 offset_left = 1737.0

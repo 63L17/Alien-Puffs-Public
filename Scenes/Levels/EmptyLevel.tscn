@@ -40,27 +40,33 @@ sources/0 = SubResource("TileSetAtlasSource_jhhjo")
 
 [node name="Main" type="Node2D"]
 metadata/_edit_horizontal_guides_ = [638.0]
+metadata/_edit_lock_ = true
 
 [node name="Level" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="FrontDecorativeLayer" type="TileMapLayer" parent="Level"]
 tile_set = SubResource("TileSet_f0qg4")
 script = ExtResource("2_7qst8")
+metadata/_edit_lock_ = true
 
 [node name="FrontFunctionalLayer" type="TileMapLayer" parent="Level"]
 z_index = -1
 tile_set = ExtResource("3_tnhdv")
 script = ExtResource("4_mvbq7")
+metadata/_edit_lock_ = true
 
 [node name="GroundFunctionalLayer" type="TileMapLayer" parent="Level"]
 texture_filter = 1
 tile_set = ExtResource("3_tnhdv")
 script = ExtResource("5_k2y8e")
+metadata/_edit_lock_ = true
 
 [node name="MovingRange" type="Node2D" parent="Level"]
 visible = false
 z_index = 3
 position = Vector2(-1127, 93)
+metadata/_edit_group_ = true
 
 [node name="MovingRange" type="Sprite2D" parent="Level/MovingRange"]
 z_index = 1
@@ -74,10 +80,12 @@ flip_h = true
 
 [node name="BackDecorativeLayer1" type="TileMapLayer" parent="Level"]
 tile_set = SubResource("TileSet_woh2o")
+metadata/_edit_lock_ = true
 
 [node name="BackDecorativeLayer2" type="TileMapLayer" parent="Level"]
 z_index = -5
 tile_set = SubResource("TileSet_woh2o")
+metadata/_edit_lock_ = true
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("8_7ql7e")]
 z_index = -1
@@ -86,6 +94,8 @@ platform_floor_layers = 4294967289
 script = ExtResource("9_15ox1")
 
 [node name="Enemies" type="Node2D" parent="."]
+visible = false
+metadata/_edit_lock_ = true
 
 [node name="Enemy2" parent="Enemies" instance=ExtResource("10_c4qim")]
 SPEED = 200.0
@@ -103,6 +113,8 @@ position = Vector2(-3, 321)
 position = Vector2(-385, 5)
 
 [node name="Puffs" type="Node2D" parent="."]
+visible = false
+metadata/_edit_lock_ = true
 
 [node name="CornPuff" parent="Puffs" instance=ExtResource("11_bgqag")]
 visible = false
@@ -131,10 +143,12 @@ script = ExtResource("14_cg0ds")
 texture = ExtResource("15_fggfu")
 
 [node name="Camera2D" parent="." instance=ExtResource("16_02wks")]
+metadata/_edit_lock_ = true
 
 [node name="Ben\'s notes" type="Node2D" parent="Camera2D"]
 visible = false
 script = ExtResource("17_jd6be")
+metadata/_edit_lock_ = true
 
 [node name="rats" type="TextEdit" parent="Camera2D/Ben\'s notes"]
 offset_left = 1737.0

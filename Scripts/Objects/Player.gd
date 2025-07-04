@@ -6,7 +6,7 @@ const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
 const ACCELERATION = 1700.0
 const DECELERATION = 600.0
-const RESPAWN_POSITION = Vector2(-358, 112)
+
 
 
 @onready var tilemaps: Array[TileMapLayer] = [
@@ -16,6 +16,7 @@ const RESPAWN_POSITION = Vector2(-358, 112)
 @onready var coyote_timer = $CoyoteTimer
 @onready var sprite = $Sprite2D
 @onready var slime_overlay = get_node("/root/Main/Camera2D/SlimeOverlay")
+@onready var respawn_position = position
 
 var ability_slime = false
 var ability_doublejump:int = 0
@@ -143,7 +144,7 @@ func death() -> void:
 	# TODO: subtract corn puffs, reset power
 	# TODO: let enemy.gd also use death()  (put death function in gamemanager?)
 	sfx_death.play()
-	position = RESPAWN_POSITION
+	position = respawn_position
 	
 	#isonfloorcoyote
 	
