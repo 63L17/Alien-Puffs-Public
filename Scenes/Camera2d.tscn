@@ -69,6 +69,7 @@ script = ExtResource("6_mevbb")
 metadata/_edit_use_anchors_ = true
 
 [node name="health" type="TextEdit" parent="Debug"]
+layout_mode = 0
 offset_left = -284.0
 offset_top = -196.0
 offset_right = -163.0
