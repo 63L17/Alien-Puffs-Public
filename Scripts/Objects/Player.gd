@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
 const ACCELERATION = 1700.0
 const DECELERATION = 600.0
+var RESPAWN_DELAY := 0.2  # in seconds
 
 
 
@@ -23,9 +24,10 @@ var ability_doublejump:int = 0
 var ability_fly:int = 0
 var ground_type
 var on_ladder
+var dying = false
 
-@onready var sfx_jump: AudioStreamPlayer2D = $Audio/sfxJump
-@onready var sfx_death: AudioStreamPlayer2D = $Audio/sfxDeath
+@onready var sfx_jump: AudioStreamPlayer = $Audio/sfxJump
+@onready var sfx_death: AudioStreamPlayer = $Audio/sfxDeath
 
 var jump_counter:int = 0
 var tween : Tween # for slime overlay	
@@ -36,6 +38,8 @@ func _ready() -> void:
 	set_checkpoint(0, position)
 
 func _physics_process(delta: float) -> void:
+	if dying:
+		return
 	var current_damp = tilemaps[0].get_tile_custom_float_value(tilemaps[0].local_to_map(position), "damp")
 	#HELP ME!!! 
 	#TODO: double jump doesnt work off ladders, smh not too big ofand issue
@@ -142,8 +146,18 @@ func is_on_floor_or_ladder() -> bool:
 	return is_on_floor() or on_ladder
 
 func death() -> void:
-	# TODO: subtract corn puffs, reset power
+	# this took a long time
+	if dying:
+		return
+	dying = true
 	sfx_death.play()
+	await sfx_death.finished
+
+	
+	await get_tree().create_timer(RESPAWN_DELAY, true).timeout
+	dying = false
+	# TODO: subtract corn puffs, reset power
+	
 	global_position = current_checkpoint_position
 	
 	#isonfloorcoyote

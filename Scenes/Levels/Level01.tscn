@@ -199,6 +199,18 @@ offset_right = 8826.0
 offset_bottom = -1278.0
 text = "End of level 1"
 
+[node name="Checkpoint" parent="." instance=ExtResource("8_au07c")]
+position = Vector2(1650, -3)
+
+[node name="Checkpoint2" parent="." instance=ExtResource("8_au07c")]
+position = Vector2(3120, -5)
+
+[node name="Checkpoint3" parent="." instance=ExtResource("8_au07c")]
+position = Vector2(5061, -394)
+
+[node name="Checkpoint4" parent="." instance=ExtResource("8_au07c")]
+position = Vector2(8112, -265)
+
 [editable path="Enemies/Enemy2"]
 [editable path="Enemies/Enemy4"]
 [editable path="Enemies/Enemy3"]

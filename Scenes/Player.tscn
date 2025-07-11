@@ -38,9 +38,9 @@ texture = ExtResource("3_3rmva")
 
 [node name="Audio" type="Node" parent="."]
 
-[node name="sfxJump" type="AudioStreamPlayer2D" parent="Audio"]
+[node name="sfxJump" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("4_gmg46")
-volume_db = 8.591
+volume_db = 5.943
 
-[node name="sfxDeath" type="AudioStreamPlayer2D" parent="Audio"]
+[node name="sfxDeath" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("5_lsfic")
