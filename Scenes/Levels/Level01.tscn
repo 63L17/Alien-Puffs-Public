@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=23 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_ggelr"]
 [ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_7accw"]
@@ -6,7 +6,8 @@
 [ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="4_h5t7e"]
 [ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_87q7f"]
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="6_nhftf"]
-[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_ucup4"]
+[ext_resource type="Texture2D" uid="uid://ren3e1ibub0q" path="res://Assets/maptiles/tile_deco_back.png" id="7_ucup4"]
+[ext_resource type="PackedScene" uid="uid://doqhggprfnys4" path="res://Scenes/Checkpoint.tscn" id="8_au07c"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="8_ru7r4"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="9_26aqr"]
 [ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/enemy.tscn" id="10_lkwe5"]
@@ -90,8 +91,11 @@ tile_map_data = PackedByteArray("AAD5//n/AAAAAAAAAAD6//n/AAAAAAAAAAD7//n/AAAAAAA
 tile_set = SubResource("TileSet_woh2o")
 metadata/_edit_lock_ = true
 
+[node name="Checkpoint" parent="Level" instance=ExtResource("8_au07c")]
+position = Vector2(452, 15)
+
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("8_ru7r4")]
-z_index = -1
+z_index = 1
 position = Vector2(-290, 110)
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289

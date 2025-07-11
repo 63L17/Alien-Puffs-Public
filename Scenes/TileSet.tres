@@ -1,8 +1,8 @@
 [gd_resource type="TileSet" load_steps=7 format=3 uid="uid://yqbl4k24ule4"]
 
-[ext_resource type="Texture2D" uid="uid://c21cxfllcsayn" path="res://Assets/maptiles/ladder.png" id="1_adjef"]
+[ext_resource type="Texture2D" uid="uid://dbf57qsgdt0vi" path="res://Assets/maptiles/ladder.png" id="1_adjef"]
 [ext_resource type="PackedScene" uid="uid://p885rhx8k88k" path="res://Scenes/Coin.tscn" id="1_ld2mv"]
-[ext_resource type="Texture2D" uid="uid://cwxa7u6id0e3k" path="res://Assets/maptiles/tile_main.png" id="2_6bsqr"]
+[ext_resource type="Texture2D" uid="uid://b36yyrroxghvm" path="res://Assets/maptiles/tile_main.png" id="2_6bsqr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r5l8c"]
 texture = ExtResource("1_adjef")

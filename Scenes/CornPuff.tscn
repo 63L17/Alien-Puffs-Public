@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dvxhdh1c4rbmb"]
 
 [ext_resource type="Script" path="res://Scripts/Objects/CornPuff.gd" id="1_ih7yw"]
-[ext_resource type="Texture2D" uid="uid://dr44rgbi2asx0" path="res://Assets/Placeholders/0a95ecefaa8dbaf2374c5635435156e2.jpg" id="2_kwl5d"]
+[ext_resource type="Texture2D" uid="uid://cp8l42hlbodgx" path="res://Assets/Placeholders/0a95ecefaa8dbaf2374c5635435156e2.jpg" id="2_kwl5d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_584so"]
 radius = 26.4843

@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://Scripts/Maps/FrontFunctionalLayer.gd" id="4_mvbq7"]
 [ext_resource type="Script" path="res://Scripts/Maps/GroundFunctionalLayer.gd" id="5_k2y8e"]
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="6_757or"]
-[ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_llp8c"]
+[ext_resource type="Texture2D" uid="uid://ren3e1ibub0q" path="res://Assets/maptiles/tile_deco_back.png" id="7_llp8c"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="8_7ql7e"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="9_15ox1"]
 [ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/enemy.tscn" id="10_c4qim"]

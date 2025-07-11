@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://cjttvxgi41q30"]
 
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="1_1m7ue"]
-[ext_resource type="Texture2D" uid="uid://0yhpdjqqjbpw" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="2_umn6y"]
+[ext_resource type="Texture2D" uid="uid://btghq2s75luw1" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="2_umn6y"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="3_a2gt0"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="4_s0f3l"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="5_ab8jn"]

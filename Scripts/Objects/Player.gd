@@ -33,6 +33,7 @@ var tween : Tween # for slime overlay
 func _ready() -> void:
 	slime_overlay.energy = 0.0 # slime start invisible
 	tween = create_tween()
+	set_checkpoint(0, position)
 
 func _physics_process(delta: float) -> void:
 	var current_damp = tilemaps[0].get_tile_custom_float_value(tilemaps[0].local_to_map(position), "damp")
@@ -143,7 +144,19 @@ func is_on_floor_or_ladder() -> bool:
 func death() -> void:
 	# TODO: subtract corn puffs, reset power
 	sfx_death.play()
-	position = respawn_position
+	global_position = current_checkpoint_position
 	
 	#isonfloorcoyote
+
+#all bellow for checkpont
+
+var current_checkpoint_id = 0
+var current_checkpoint_position = Vector2.ZERO
+
+func set_checkpoint(id, position):
+	print('checkpoint set ID: ' + str(id) + ", Position: "+ str(position))
+	current_checkpoint_position = position
+	current_checkpoint_id = id
+	# Optional: save other game state here
+
 	
