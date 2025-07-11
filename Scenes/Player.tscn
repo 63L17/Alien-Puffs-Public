@@ -44,3 +44,15 @@ volume_db = 5.943
 
 [node name="sfxDeath" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("5_lsfic")
+
+[node name="DeathParticles" type="CPUParticles2D" parent="."]
+amount = 64
+randomness = 0.18
+emission_shape = 1
+emission_sphere_radius = 11.94
+gravity = Vector2(0, 10)
+initial_velocity_max = 610.39
+angular_velocity_min = -14.55
+angular_velocity_max = 58.18
+angle_max = 360.0
+color = Color(0.533333, 1, 0, 1)

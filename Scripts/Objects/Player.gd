@@ -26,8 +26,11 @@ var ground_type
 var on_ladder
 var dying = false
 
+
 @onready var sfx_jump: AudioStreamPlayer = $Audio/sfxJump
 @onready var sfx_death: AudioStreamPlayer = $Audio/sfxDeath
+
+@onready var death_particles: CPUParticles2D = $DeathParticles
 
 var jump_counter:int = 0
 var tween : Tween # for slime overlay	
@@ -36,6 +39,7 @@ func _ready() -> void:
 	slime_overlay.energy = 0.0 # slime start invisible
 	tween = create_tween()
 	set_checkpoint(0, position)
+	death_particles.emitting = false
 
 func _physics_process(delta: float) -> void:
 	if dying:
@@ -150,6 +154,9 @@ func death() -> void:
 	if dying:
 		return
 	dying = true
+	
+
+	death_particles.emitting = true
 	sfx_death.play()
 	await sfx_death.finished
 
@@ -158,6 +165,8 @@ func death() -> void:
 	dying = false
 	# TODO: subtract corn puffs, reset power
 	
+	# Stop particles
+	death_particles.emitting = false
 	global_position = current_checkpoint_position
 	
 	#isonfloorcoyote
