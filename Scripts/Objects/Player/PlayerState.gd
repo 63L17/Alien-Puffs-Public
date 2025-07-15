@@ -3,6 +3,8 @@ class_name PlayerState extends State
 const ONGROUND = "ONGROUND"
 const JUMP = "JUMP"
 const FALL = "FALL"
+const CLIMB = "CLIMB"
+
 const NORMAL = "NORMAL"
 const HURT = "HURT"
 const DEAD = "DEAD"

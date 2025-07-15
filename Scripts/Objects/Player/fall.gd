@@ -1,7 +1,7 @@
 extends PlayerState
 
 func enter(previous_state_path: String, data := {}) -> void:
-	#print("current state: FALL")
+	print("current state: FALL")
 	if previous_state_path == "ONGROUND":
 		p.coyote_timer.start()
 	#p.animation_p.play("fall")
@@ -20,8 +20,10 @@ func physics_update(delta: float) -> void:
 	# STATE CHANGE
 	if Input.is_action_just_pressed("ui_accept") and p.can_jump():
 		finished.emit("JUMP")
-	elif p.is_on_floor_or_ladder():
+	elif p.is_on_floor():
 		finished.emit("ONGROUND")
+	elif p.is_on_ladder():
+		finished.emit("CLIMB")
 
 func _on_coyote_timer_timeout() -> void:
 	p.jump_count -= 1

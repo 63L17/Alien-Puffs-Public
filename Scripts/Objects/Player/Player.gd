@@ -5,10 +5,12 @@ class_name Player extends CharacterBody2D
 
 #speed = 300.0
 const SPEED = 300.0
+const LADDER_SPEED = 100.0
 const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
 const ACCELERATION = 1700.0
 const DECELERATION = 600.0
+
 
 @onready var tilemaps: Array[TileMapLayer] = [
 	get_node("/root/Main/Level/GroundFunctionalLayer"),

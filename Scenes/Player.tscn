@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dmakwt37ljb3w"]
+[gd_scene load_steps=17 format=3 uid="uid://dmakwt37ljb3w"]
 
 [ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Placeholders/alien thing.png" id="1_4wvk8"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player/Player.gd" id="1_caeca"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://Scripts/Objects/Player/onground.gd" id="7_1y3ax"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player/jump.gd" id="8_a68ct"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player/fall.gd" id="9_v3tp5"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/climb.gd" id="11_caclk"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player/normal.gd" id="11_xdj87"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player/hurt.gd" id="12_e7qit"]
 [ext_resource type="Script" path="res://Scripts/Objects/Player/invincible.gd" id="13_3e6vq"]
@@ -67,6 +68,9 @@ script = ExtResource("8_a68ct")
 
 [node name="FALL" type="Node" parent="MovementControl"]
 script = ExtResource("9_v3tp5")
+
+[node name="CLIMB" type="Node" parent="MovementControl"]
+script = ExtResource("11_caclk")
 
 [node name="PlayerStateControl" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_vhn0c")

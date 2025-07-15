@@ -1,7 +1,7 @@
 extends PlayerState
 
 func enter(previous_state_path: String, data := {}) -> void:
-	#print("current state: JUMP")
+	print("current state: JUMP")
 	#p.animation_p.play("jump")
 	p.velocity.y = p.JUMP_VELOCITY
 	p.jump_count -= 1

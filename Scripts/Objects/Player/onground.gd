@@ -6,8 +6,7 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 	#print("current state: ONGROUND")
 	substate_map = {
 		"idle": 0,
-		"run": 1,
-		"climb": 2
+		"run": 1
 	}
 	if not p.is_on_floor_or_ladder():
 		finished.emit("FALL")
@@ -26,17 +25,16 @@ func physics_update(delta: float) -> void:
 	p.move_and_slide()
 	
 	# change to other states
-	if Input.is_action_just_pressed("ui_accept") and p.can_jump():
+	if p.is_on_ladder() and (Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_accept")):
+		finished.emit("CLIMB")
+	elif Input.is_action_just_pressed("ui_accept") and p.can_jump():
 		finished.emit("JUMP")
 	elif !p.is_on_floor_or_ladder():
 		finished.emit("FALL")
 	
+	
 	# change to sub states
-	if p.is_on_ladder() and (Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_accept")):
-		set_substate("climb")
-		climb_physics_update(delta)
-		return
-	elif is_equal_approx(p.direction, 0.0):
+	if is_equal_approx(p.direction, 0.0):
 		set_substate("idle")
 		run_physics_update(delta)
 	elif p.direction:
@@ -58,24 +56,10 @@ func _on_substate_enter(substate):
 			p.get_node("Sprite2D").flip_h = p.direction < 0
 			#p.animation_player.play("run")
 			#print("run")
-		"climb":
-			#p.animation_player.play("climb")
-			#print("climb")
-			pass
 
 		
 func idle_physics_update(delta: float) -> void:
-	#p.velocity.x = move_toward(p.velocity.x, 0, p.DECELERATION * delta)	
-	pass
+	p.velocity.x = move_toward(p.velocity.x, 0, p.DECELERATION * delta)	
 	
 func run_physics_update(delta: float) -> void:
 	p.velocity.x = move_toward(p.velocity.x, p.direction * p.SPEED, p.ACCELERATION * delta)
-
-func climb_physics_update(delta: float) -> void:
-	#  vertical motion on ladder
-	if Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_accept"):
-		p.velocity.y = -p.SPEED
-	elif Input.is_action_pressed("ui_down"):
-		p.velocity.y = p.SPEED
-	else:
-		p.velocity.y = 0  # Stay on ladder when no vertical input thanks gpt
