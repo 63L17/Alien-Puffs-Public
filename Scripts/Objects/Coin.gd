@@ -1,6 +1,6 @@
 extends "res://Scripts/Objects/CornPuff.gd"
 
-@onready var count = get_node("/root/Main/Camera2D/Debug/coins_count")
+@onready var count = get_node("/root/Main/Camera2D/Display/coins_count")
 @onready var texture = $Texture
 
 func collect_effect() -> void:

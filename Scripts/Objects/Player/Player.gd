@@ -7,7 +7,7 @@ const LADDER_SPEED = 100.0
 const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 4
 const ACCELERATION = 1700.0
-const DECELERATION = 1800.0
+const DECELERATION = 600.0
 const RESPAWN_DELAY = 0.2  # in seconds
 
 
@@ -47,7 +47,10 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("ui_left", "ui_right")
-	#print(jump_count)
+	if direction:
+		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, DECELERATION * delta)	
 	
 func _process(_delta: float) -> void:
 	# detect tiles

@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://cjttvxgi41q30"]
+[gd_scene load_steps=12 format=3 uid="uid://cjttvxgi41q30"]
 
 [ext_resource type="Script" path="res://Scripts/Camera2d.gd" id="1_1m7ue"]
 [ext_resource type="Texture2D" uid="uid://0yhpdjqqjbpw" path="res://Assets/Placeholders/(Placeholder)_slime_camera_overlay.jpg" id="2_umn6y"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_toggle.gd" id="3_a2gt0"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_doublejumpability.gd" id="4_s0f3l"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="5_ab8jn"]
+[ext_resource type="Script" path="res://Scripts/Debug/debug.gd" id="5_wydbe"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="6_mevbb"]
 [ext_resource type="Script" path="res://Scripts/Debug/coins_count.gd" id="7_1ta44"]
 [ext_resource type="Script" path="res://Scripts/Debug/health.gd" id="7_44ie6"]
@@ -23,9 +24,33 @@ color = Color(0.307214, 0.591654, 5.77569e-07, 1)
 energy = 1.47
 texture = ExtResource("2_umn6y")
 
+[node name="Display" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="health" type="TextEdit" parent="Display"]
+layout_mode = 0
+offset_left = -284.0
+offset_top = -196.0
+offset_right = -163.0
+offset_bottom = -156.0
+text = "Health:"
+script = ExtResource("7_44ie6")
+
+[node name="coins_count" type="TextEdit" parent="Display"]
+layout_mode = 0
+offset_left = -284.0
+offset_top = -249.0
+offset_right = -163.0
+offset_bottom = -209.0
+text = "Coins:"
+script = ExtResource("7_1ta44")
+
 [node name="Debug" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("5_wydbe")
 metadata/_edit_use_anchors_ = true
 
 [node name="debug_toggle" type="CheckButton" parent="Debug"]
@@ -66,25 +91,6 @@ offset_right = -283.0
 offset_bottom = -165.0
 text = "fly ability"
 script = ExtResource("6_mevbb")
-metadata/_edit_use_anchors_ = true
-
-[node name="health" type="TextEdit" parent="Debug"]
-layout_mode = 0
-offset_left = -284.0
-offset_top = -196.0
-offset_right = -163.0
-offset_bottom = -156.0
-text = "Health:"
-script = ExtResource("7_44ie6")
-
-[node name="coins_count" type="TextEdit" parent="Debug"]
-layout_mode = 0
-offset_left = -284.0
-offset_top = -249.0
-offset_right = -163.0
-offset_bottom = -209.0
-text = "Coins:"
-script = ExtResource("7_1ta44")
 metadata/_edit_use_anchors_ = true
 
 [node name="jump_counte" type="TextEdit" parent="Debug"]

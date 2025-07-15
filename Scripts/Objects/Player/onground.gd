@@ -61,7 +61,9 @@ func _on_substate_enter(substate):
 
 		
 func idle_physics_update(delta: float) -> void:
-	p.velocity.x = move_toward(p.velocity.x, 0, p.DECELERATION * delta)	
+	#p.velocity.x = move_toward(p.velocity.x, 0, p.DECELERATION * delta)	
+	pass
 	
 func run_physics_update(delta: float) -> void:
-	p.velocity.x = move_toward(p.velocity.x, p.direction * p.SPEED, p.ACCELERATION * delta)
+	#p.velocity.x = move_toward(p.velocity.x, p.direction * p.SPEED, p.ACCELERATION * delta)
+	pass

@@ -7,9 +7,7 @@ func enter(previous_state_path: String, data := {}) -> void:
 	#p.animation_p.play("fall")
 
 func physics_update(delta: float) -> void:
-	if p.direction:
-		p.velocity.x = move_toward(p.velocity.x, p.direction * p.SPEED, p.ACCELERATION * delta)
-	
+
 	if p.velocity.y < 0 && !Input.is_action_pressed("ui_accept"):
 		p.velocity.y += p.get_gravity().y * p.JUMP_TERMINATION_MULTIPLIER * delta
 	else:
