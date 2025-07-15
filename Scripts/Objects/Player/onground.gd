@@ -32,7 +32,7 @@ func physics_update(delta: float) -> void:
 		finished.emit("FALL")
 	
 	# change to sub states
-	if p.is_on_ladder():
+	if p.is_on_ladder() and (Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_accept")):
 		set_substate("climb")
 		climb_physics_update(delta)
 		return
@@ -51,16 +51,17 @@ func _on_substate_enter(substate):
 	match substate:
 		"idle":
 			#p.animation_player.play("idle")
-			print("idle")
+			#print("idle")
+			pass
 		"run":
 			#Ben's code <3
 			p.get_node("Sprite2D").flip_h = p.direction < 0
 			#p.animation_player.play("run")
-			print("run")
+			#print("run")
 		"climb":
 			#p.animation_player.play("climb")
-			print("climb")
-			p.velocity.x = 0
+			#print("climb")
+			pass
 
 		
 func idle_physics_update(delta: float) -> void:
