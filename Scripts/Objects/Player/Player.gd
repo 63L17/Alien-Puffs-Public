@@ -5,9 +5,9 @@ class_name Player extends CharacterBody2D
 const SPEED = 300.0
 const LADDER_SPEED = 100.0
 const JUMP_VELOCITY = -440.0
-const JUMP_TERMINATION_MULTIPLIER = 3
+const JUMP_TERMINATION_MULTIPLIER = 4
 const ACCELERATION = 1700.0
-const DECELERATION = 800.0
+const DECELERATION = 1800.0
 const RESPAWN_DELAY = 0.2  # in seconds
 
 
