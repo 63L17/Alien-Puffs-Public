@@ -9,41 +9,40 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 		"run": 1,
 		"climb": 2
 	}
-	set_substate("idle")  # 初始为 idle
+	if not p.is_on_floor_or_ladder():
+		finished.emit("FALL")
 	
-	# jumo count restored
+	set_substate("idle")
+	
+	# jump count restored
 	p.coyote_timer.stop()
 	p.jump_count = p.max_jump_count
 	
-	if not p.is_on_floor_or_ladder():
-		print("fallfufckfuckfucfuccfu")
-		finished.emit("FALL")
 
 func physics_update(delta: float) -> void:
 	
-	# change to other states (WIP)
-	
 	p.was_on_floor = p.is_on_floor_or_ladder()
-	
+
 	p.move_and_slide()
 	
-	# JUMP
+	# change to other states
 	if Input.is_action_just_pressed("ui_accept") and p.can_jump():
 		finished.emit("JUMP")
 	elif !p.is_on_floor_or_ladder():
 		finished.emit("FALL")
 	
 	# change to sub states
-	if is_equal_approx(p.direction, 0.0):
+	if p.is_on_ladder():
+		set_substate("climb")
+		climb_physics_update(delta)
+		return
+	elif is_equal_approx(p.direction, 0.0):
 		set_substate("idle")
 		run_physics_update(delta)
 	elif p.direction:
 		# run
 		set_substate("run")
 		run_physics_update(delta)
-	elif p.is_on_ladder():
-		set_substate("climb")
-		climb_physics_update(delta)
 	else: 
 		set_substate("idle")
 		run_physics_update(delta)
@@ -52,18 +51,22 @@ func _on_substate_enter(substate):
 	match substate:
 		"idle":
 			#p.animation_player.play("idle")
-			pass
+			print("idle")
 		"run":
 			#Ben's code <3
 			p.get_node("Sprite2D").flip_h = p.direction < 0
 			#p.animation_player.play("run")
+			print("run")
 		"climb":
 			#p.animation_player.play("climb")
-			pass
+			print("climb")
+			p.velocity.x = 0
+
 		
 func idle_physics_update(delta: float) -> void:
-	p.velocity.x = move_toward(p.velocity.x, 0, p.DECELERATION * delta)	
-
+	#p.velocity.x = move_toward(p.velocity.x, 0, p.DECELERATION * delta)	
+	pass
+	
 func run_physics_update(delta: float) -> void:
 	p.velocity.x = move_toward(p.velocity.x, p.direction * p.SPEED, p.ACCELERATION * delta)
 
