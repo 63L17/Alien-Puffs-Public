@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://blqonv7kx3e7g"]
+[gd_scene load_steps=21 format=3 uid="uid://blqonv7kx3e7g"]
 
 [ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_afoyd"]
 [ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_7qst8"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://b65c3x45wfnmv" path="res://Assets/Placeholders/moving range.png" id="6_757or"]
 [ext_resource type="Texture2D" uid="uid://bh5i7ykr650n7" path="res://Assets/maptiles/tile_deco_back.png" id="7_llp8c"]
 [ext_resource type="PackedScene" uid="uid://dmakwt37ljb3w" path="res://Scenes/Player.tscn" id="8_7ql7e"]
-[ext_resource type="Script" path="res://Scripts/Objects/Player.gd" id="9_15ox1"]
 [ext_resource type="PackedScene" uid="uid://0k30e2cq7nfc" path="res://Scenes/enemy.tscn" id="10_c4qim"]
 [ext_resource type="PackedScene" uid="uid://dvxhdh1c4rbmb" path="res://Scenes/CornPuff.tscn" id="11_bgqag"]
 [ext_resource type="Script" path="res://Scripts/Objects/DoubleJumpPuff.gd" id="12_08g26"]
@@ -91,7 +90,6 @@ metadata/_edit_lock_ = true
 z_index = -1
 scale = Vector2(0.3, 0.3)
 platform_floor_layers = 4294967289
-script = ExtResource("9_15ox1")
 
 [node name="Enemies" type="Node2D" parent="."]
 visible = false

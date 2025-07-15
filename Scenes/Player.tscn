@@ -1,10 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://dmakwt37ljb3w"]
+[gd_scene load_steps=16 format=3 uid="uid://dmakwt37ljb3w"]
 
 [ext_resource type="Texture2D" uid="uid://bjjrwms2ujfd8" path="res://Assets/Placeholders/alien thing.png" id="1_4wvk8"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/Player.gd" id="1_caeca"]
 [ext_resource type="Script" path="res://Scripts/Objects/CoyoteTimer.gd" id="2_7tt2l"]
-[ext_resource type="Texture2D" uid="uid://beef7v8m74g4d" path="res://Assets/Placeholders/lighting.png" id="3_3rmva"]
-[ext_resource type="AudioStream" uid="uid://d0cfr6eg5pgv6" path="res://Assets/audio/Placeholder_jump.mp3" id="4_gmg46"]
-[ext_resource type="AudioStream" uid="uid://dd0rnsswadw35" path="res://Assets/audio/death.mp3" id="5_lsfic"]
+[ext_resource type="Texture2D" uid="uid://d2rhrwp5ipqe7" path="res://Assets/Placeholders/lighting.png" id="3_3rmva"]
+[ext_resource type="AudioStream" uid="uid://b4kc8qtc71o66" path="res://Assets/audio/Placeholder_jump.mp3" id="4_gmg46"]
+[ext_resource type="AudioStream" uid="uid://o6qo6gk5hoc5" path="res://Assets/audio/death.mp3" id="5_lsfic"]
+[ext_resource type="Script" path="res://Scripts/Structure/StateMachine.gd" id="6_vhn0c"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/onground.gd" id="7_1y3ax"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/jump.gd" id="8_a68ct"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/fall.gd" id="9_v3tp5"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/normal.gd" id="11_xdj87"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/hurt.gd" id="12_e7qit"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/invincible.gd" id="13_3e6vq"]
+[ext_resource type="Script" path="res://Scripts/Objects/Player/dead.gd" id="14_082vb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1blg"]
 radius = 23.0
@@ -13,6 +22,7 @@ height = 48.0
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 platform_floor_layers = 4294967281
+script = ExtResource("1_caeca")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 1
@@ -44,3 +54,34 @@ volume_db = 8.591
 
 [node name="sfxDeath" type="AudioStreamPlayer2D" parent="Audio"]
 stream = ExtResource("5_lsfic")
+
+[node name="MovementControl" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("6_vhn0c")
+initial_state = NodePath("ONGROUND")
+
+[node name="ONGROUND" type="Node" parent="MovementControl"]
+script = ExtResource("7_1y3ax")
+
+[node name="JUMP" type="Node" parent="MovementControl"]
+script = ExtResource("8_a68ct")
+
+[node name="FALL" type="Node" parent="MovementControl"]
+script = ExtResource("9_v3tp5")
+
+[node name="PlayerStateControl" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("6_vhn0c")
+initial_state = NodePath("NORMAL")
+
+[node name="NORMAL" type="Node" parent="PlayerStateControl"]
+script = ExtResource("11_xdj87")
+
+[node name="HURT" type="Node" parent="PlayerStateControl"]
+script = ExtResource("12_e7qit")
+
+[node name="INVINCIBLE" type="Node" parent="PlayerStateControl"]
+script = ExtResource("13_3e6vq")
+
+[node name="DEAD" type="Node" parent="PlayerStateControl"]
+script = ExtResource("14_082vb")
+
+[connection signal="timeout" from="CoyoteTimer" to="MovementControl/FALL" method="_on_coyote_timer_timeout"]
