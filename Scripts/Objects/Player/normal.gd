@@ -1,7 +1,7 @@
 extends PlayerState
 
 func enter(previous_state_path: String, data := {}) -> void:
-	pass
+	p.death_particles.emitting = false
 
 func update(delta: float) -> void:
 	var ground_type = p.get_ground_type()

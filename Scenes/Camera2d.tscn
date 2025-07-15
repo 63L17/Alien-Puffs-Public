@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://Scripts/Debug/debug_slimeability.gd" id="5_ab8jn"]
 [ext_resource type="Script" path="res://Scripts/Debug/debug_flyability.gd" id="6_mevbb"]
 [ext_resource type="Script" path="res://Scripts/Debug/coins_count.gd" id="7_1ta44"]
-[ext_resource type="Script" path="res://Scenes/health.gd" id="7_44ie6"]
+[ext_resource type="Script" path="res://Scripts/Debug/health.gd" id="7_44ie6"]
 [ext_resource type="Script" path="res://Scripts/Debug/jump_counte.gd" id="8_d345c"]
 [ext_resource type="Script" path="res://Scenes/coyote_timer.gd" id="9_mc827"]
 

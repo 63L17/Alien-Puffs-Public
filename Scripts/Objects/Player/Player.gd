@@ -1,6 +1,4 @@
 ## TODO: add ben's new contents
-
-
 class_name Player extends CharacterBody2D
 
 #speed = 300.0
@@ -9,7 +7,8 @@ const LADDER_SPEED = 100.0
 const JUMP_VELOCITY = -440.0
 const JUMP_TERMINATION_MULTIPLIER = 3
 const ACCELERATION = 1700.0
-const DECELERATION = 600.0
+const DECELERATION = 800.0
+const RESPAWN_DELAY = 0.2  # in seconds
 
 
 @onready var tilemaps: Array[TileMapLayer] = [
@@ -20,6 +19,7 @@ const DECELERATION = 600.0
 @onready var sprite = $Sprite2D
 @onready var slime_overlay = get_node("/root/Main/Camera2D/SlimeOverlay")
 @onready var respawn_position = position
+@onready var death_particles: CPUParticles2D = $DeathParticles
 
 var ability_slime = false
 var ability_doublejump:int = 0
@@ -29,9 +29,11 @@ var ground_type
 var direction = 0
 var max_jump_count = 1
 var health = 10
+var current_checkpoint_id = 0
+var current_checkpoint_position = Vector2.ZERO
 
-@onready var sfx_jump: AudioStreamPlayer2D = $Audio/sfxJump
-@onready var sfx_death: AudioStreamPlayer2D = $Audio/sfxDeath
+@onready var sfx_jump: AudioStreamPlayer = $Audio/sfxJump
+@onready var sfx_death: AudioStreamPlayer = $Audio/sfxDeath
 
 var jump_count:int = 0
 var tween : Tween # for slime overlay	
@@ -41,15 +43,13 @@ var on_ladder = false
 func _ready() -> void:
 	slime_overlay.energy = 0.0 # slime start invisible
 	tween = create_tween()
+	set_checkpoint(0, position)
 	
 func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("ui_left", "ui_right")
 	#print(jump_count)
 	
 func _process(_delta: float) -> void:
-	if(ability_doublejump): max_jump_count = 2
-	else: max_jump_count = 1
-	
 	# detect tiles
 	var ground_type = get_ground_type()
 	
@@ -83,5 +83,15 @@ func is_on_ladder() -> bool:
 			on_ladder = on_ladder or tilemap.get_tile_custom_bool_value(tile_pos, "is_ladder")
 	return on_ladder
 	
-func is_on_floor_or_ladder() -> bool: 
-	return is_on_floor() or is_on_ladder()
+func is_on_floor_or_ladder() -> bool: return is_on_floor() or is_on_ladder()
+
+func set_checkpoint(id, position):
+	print('checkpoint set ID: ' + str(id) + ", Position: "+ str(position))
+	current_checkpoint_position = position
+	current_checkpoint_id = id
+
+func update_sprite():
+	if ability_slime:
+		sprite.set_texture(load("res://Assets/Placeholders/Huge oiled up alien with big gyatt.png"))
+	else:
+		sprite.set_texture(load("res://Assets/Placeholders/alien thing.png"))

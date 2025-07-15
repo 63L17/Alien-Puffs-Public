@@ -15,17 +15,19 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 	
 	# jump count restored
 	p.coyote_timer.stop()
-	p.jump_count = p.max_jump_count
-	
 
 func physics_update(delta: float) -> void:
+	if(p.ability_doublejump): p.max_jump_count = 2
+	else: p.max_jump_count = 1
+	
+	p.jump_count = p.max_jump_count
 	
 	p.was_on_floor = p.is_on_floor_or_ladder()
 
 	p.move_and_slide()
 	
 	# change to other states
-	if p.is_on_ladder() and (Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_accept")):
+	if p.is_on_ladder() and (Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_down") or Input.is_action_pressed("ui_accept")):
 		finished.emit("CLIMB")
 	elif Input.is_action_just_pressed("ui_accept") and p.can_jump():
 		finished.emit("JUMP")
