@@ -3,7 +3,7 @@ extends PlayerState
 
 # 子状态名作为 key，数字或其他值为 value（可选）
 func enter(_previous_state_path: String, _data := {}) -> void:
-	#print("current state: ONGROUND")
+	print("current state: ONGROUND")
 	substate_map = {
 		"idle": 0,
 		"run": 1

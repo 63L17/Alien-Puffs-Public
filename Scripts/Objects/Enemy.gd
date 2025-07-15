@@ -30,6 +30,8 @@ func _process(delta):
 		position = target
 		direction *= -1
 
+# TO BE IMPROVED
 func _on_body_entered(body):
 	if body.name == "Player":
-		body.death()
+		var normal_state = get_node("/root/Main/Player/PlayerStateControl/NORMAL")
+		normal_state.finished.emit("DEAD")

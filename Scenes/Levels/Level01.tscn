@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://dpn6236kx077o"]
+[gd_scene load_steps=49 format=4 uid="uid://dpn6236kx077o"]
 
 [ext_resource type="PackedScene" uid="uid://dbi4n5ruxcpnq" path="res://Scenes/Shadow.tscn" id="1_ggelr"]
 [ext_resource type="Script" path="res://Scripts/Maps/FrontDecorativeLayer.gd" id="2_7accw"]
@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://dvf01l6e67xa6" path="res://Assets/Placeholders/tenna/frame_21_delay-0.03s.png" id="30_8hw16"]
 [ext_resource type="Texture2D" uid="uid://bxr1y44vw8esw" path="res://Assets/Placeholders/tenna/frame_22_delay-0.04s.png" id="31_sql4h"]
 [ext_resource type="Texture2D" uid="uid://bwndtfvcdjkj3" path="res://Assets/Placeholders/tenna/frame_23_delay-0.04s.png" id="32_7vm5f"]
+[ext_resource type="Script" path="res://Scripts/animated_sprite_2d.gd" id="33_waeea"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rck3r"]
 scenes/1/scene = ExtResource("1_ggelr")
@@ -175,6 +176,9 @@ position = Vector2(8112, -265)
 [node name="Checkpoint5" parent="Level/Checkpoints" instance=ExtResource("8_au07c")]
 position = Vector2(3288, 341)
 
+[node name="Checkpoint6" parent="Level/Checkpoints" instance=ExtResource("8_au07c")]
+position = Vector2(9771, -696)
+
 [node name="MovingRange" type="Node2D" parent="Level"]
 z_index = 3
 position = Vector2(-892, 98)
@@ -221,25 +225,27 @@ tile_set = SubResource("TileSet_woh2o")
 metadata/_edit_lock_ = true
 
 [node name="TextEdit" type="TextEdit" parent="Level"]
-offset_left = 8676.0
-offset_top = -1950.0
-offset_right = 8888.0
-offset_bottom = -1872.0
+offset_left = 8671.6
+offset_top = -1725.03
+offset_right = 8883.6
+offset_bottom = -1647.03
 text = "Congratuations!
 You've reached the end"
 
 [node name="Camera Size Reference" type="CollisionShape2D" parent="Level"]
 z_index = -5
-position = Vector2(8509, -1709)
+position = Vector2(8480, -1500)
 scale = Vector2(918, 523)
 shape = SubResource("RectangleShape2D_j2p32")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level"]
-position = Vector2(8545, -1921)
+position = Vector2(8540.6, -1696.03)
 scale = Vector2(0.821254, 0.160527)
 sprite_frames = SubResource("SpriteFrames_qa358")
-frame = 7
-frame_progress = 0.195217
+autoplay = "default"
+frame = 21
+frame_progress = 0.953834
+script = ExtResource("33_waeea")
 
 [node name="Player" parent="." groups=["Player"] instance=ExtResource("8_ru7r4")]
 z_index = 1
@@ -260,8 +266,14 @@ position = Vector2(-3, 321)
 [node name="Enemy4" parent="Enemies" instance=ExtResource("10_lkwe5")]
 position = Vector2(8315, -1115)
 
+[node name="End" parent="Enemies/Enemy4" index="2"]
+position = Vector2(-6, -314)
+
 [node name="Enemy3" parent="Enemies" instance=ExtResource("10_lkwe5")]
 position = Vector2(8319, -761)
+
+[node name="End" parent="Enemies/Enemy3" index="2"]
+position = Vector2(-6, -305)
 
 [node name="Enemy" parent="Enemies" instance=ExtResource("10_lkwe5")]
 position = Vector2(9378, -802)
